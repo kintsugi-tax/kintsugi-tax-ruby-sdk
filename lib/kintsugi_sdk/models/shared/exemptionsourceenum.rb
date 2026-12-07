@@ -32,6 +32,7 @@ module KintsugiSDK
           HYPERLINE = new('HYPERLINE')
           ODOO = new('ODOO')
           ZOHO_BOOKS = new('ZOHO_BOOKS')
+          ZOHO_BILLING = new('ZOHO_BILLING')
           UNLEASHED = new('UNLEASHED')
           MANUAL = new('MANUAL')
           BULK_UPLOAD = new('BULK_UPLOAD')
