@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 42356d7a-ce0a-4cdf-bb17-e774a6ae7cfc
 management:
-  docChecksum: 6caeae1a36d3c59d81edafd16975add0
+  docChecksum: 13eb11aad8b308f9f51705760236e835
   docVersion: 1.0.0
-  speakeasyVersion: 1.811.0
-  generationVersion: 2.968.1
-  releaseVersion: 5.7.1
-  configChecksum: 968108081692125fb94f6826a4adcff7
+  speakeasyVersion: 1.813.4
+  generationVersion: 2.969.7
+  releaseVersion: 5.7.2
+  configChecksum: d9a2a3874b96df2450dd68d30e62a40d
   repoURL: https://github.com/kintsugi-tax/kintsugi-tax-ruby-sdk.git
   installationURL: https://github.com/kintsugi-tax/kintsugi-tax-ruby-sdk
   published: true
 persistentEdits:
-  generation_id: 744e9637-bff2-49a0-b8ac-d1581592daa2
-  pristine_commit_hash: 870bbc93077356c989ab6c3250697311bfb007b5
-  pristine_tree_hash: f950edc7b364162480cbf1eebe21785d1222b562
+  generation_id: 953cf1aa-3f38-470f-ba4a-b7bf21ae000a
+  pristine_commit_hash: ddf29c1b94006cc313f3d905a4c421ded362e8bd
+  pristine_tree_hash: cbd26ff99a401526ff7c78499f0a0924dbc94cb2
 features:
   ruby:
     constsAndDefaults: 0.1.4
@@ -46,8 +46,8 @@ trackedFiles:
     pristine_git_object: b0ea40558f3ca80dcf7d30b159d34a1e5ab33440
   Gemfile.lock:
     id: 21fb5836b499
-    last_write_checksum: sha1:c8607b627630c38a404d91b475f780808a776177
-    pristine_git_object: e78c15f4e601e7cbb2ff6469cf40d37c0d955ed5
+    last_write_checksum: sha1:778e2843314a04e1229f3413d2ecce7d45228a08
+    pristine_git_object: 4859a6a14c349b03fabb71263adf3f434ab97541
   Rakefile:
     id: 44b7fa1ba503
     last_write_checksum: sha1:c572639efdae8c7b24141ee5c02d8f009e101ed8
@@ -398,8 +398,8 @@ trackedFiles:
     pristine_git_object: 245b5a40db5a13e2fe70e2094592cd11d08a02cf
   docs/models/shared/exemptionsourceenum.md:
     id: 6567c6544c02
-    last_write_checksum: sha1:ad386bf023bf4eab4bdf24f53da25543e910ae90
-    pristine_git_object: 225a3863b0503de93d17f6f09ea2d9a8acb65776
+    last_write_checksum: sha1:514079f356cc3837ce6ff4bc7203820db72be12a
+    pristine_git_object: e12c1055d45d24de404be6477b5987c3b71f287b
   docs/models/shared/exemptionstatus.md:
     id: c712efa3cc5a
     last_write_checksum: sha1:6b4e825cc5c55283919b75f260df6012a819c0c4
@@ -426,8 +426,8 @@ trackedFiles:
     pristine_git_object: 7ceac31de24e80c12a613d25da6ad5947b260630
   docs/models/shared/nexusresponse.md:
     id: a9d4c4f2310f
-    last_write_checksum: sha1:b20a34562f61dc1286092723547d709e7414e6f7
-    pristine_git_object: 67d901d174a17ff4f4d9bd1203794dded6e87a26
+    last_write_checksum: sha1:eeb1e7e318cc3e12be18a9885fdb987eb5b6c188
+    pristine_git_object: 8fc2ee4eef6df6a4e5fe011b9ed7834f380c2dbd
   docs/models/shared/nexusstateenum.md:
     id: 18d6fc90f31a
     last_write_checksum: sha1:8bc0ec507510fefb982260ab0cb16c815b7ac51b
@@ -506,8 +506,8 @@ trackedFiles:
     pristine_git_object: 1081a7f4abf4b0ddcb23adec7de7c6710aebc60c
   docs/models/shared/sourceenum.md:
     id: a22e781931aa
-    last_write_checksum: sha1:57761bdb23d106cada12585e83c8daac7f4c3ca3
-    pristine_git_object: c67734f3afd1a984983069211bd5dbdcbbe30818
+    last_write_checksum: sha1:a783cb2577472687b3c94269da456a9f749a25ec
+    pristine_git_object: 46a0356b110154f6190314acdabac70146682ff4
   docs/models/shared/statusenum.md:
     id: 90ecfc97f42b
     last_write_checksum: sha1:bee529282f2bfe3c0b1c1c6873d6c322dd45a42e
@@ -570,8 +570,8 @@ trackedFiles:
     pristine_git_object: 6df744cb329b725191c33d24af5d26ec37351f5f
   docs/models/shared/taxtypeenum.md:
     id: c01b4f2245aa
-    last_write_checksum: sha1:3883ca0452a1f68a789828b6179eb1f83cc00742
-    pristine_git_object: 5a3e50fbdfb967ef7948ff913bb156a29f807554
+    last_write_checksum: sha1:ccc6bb261798a994c4cb1a16aef3c5af393f6cdd
+    pristine_git_object: 0f5a584af7ffff1a06d2c8bf9b1281aac020d7b7
   docs/models/shared/totalamount.md:
     id: ab2c6dd3702b
     last_write_checksum: sha1:7e363b1eb8e03d62102f3d43055104898dae0367
@@ -618,8 +618,8 @@ trackedFiles:
     pristine_git_object: ed647ac86d0476cf2befc5002e58387d734d7601
   docs/models/shared/transactionestimatepublicrequest.md:
     id: b79d5c47000a
-    last_write_checksum: sha1:c3db92be186f28afff72bdea6213b9a36b1e11d4
-    pristine_git_object: 05436807556ba362accf21bf4e620d3fa6c77a5d
+    last_write_checksum: sha1:09f902bbb9ab119056907150e3f1d0f6365f824e
+    pristine_git_object: 214a657eab83d6192b8e6acaa0319bf5dda9fe5a
   docs/models/shared/transactionestimateresponse.md:
     id: 34c85ff249eb
     last_write_checksum: sha1:e04e8aaa9ded832ad1f01f560c447209886ebeda
@@ -734,12 +734,12 @@ trackedFiles:
     pristine_git_object: d3d62eced4366932b9122ae4172a1f067fd31f4d
   docs/models/shared/transactionitemread.md:
     id: e5883635c19b
-    last_write_checksum: sha1:0e15deee6941eab99e36ec4b2c07c4206d966ab5
-    pristine_git_object: 4e07b6a2016a3df98fb5c0ac935a584d5bd9f362
+    last_write_checksum: sha1:6a038b1f3e6122099a5cf9caa10c00886d4a7e68
+    pristine_git_object: 241afce719bfe2627eebf1401814fe8d8ce5415a
   docs/models/shared/transactionpublicrequest.md:
     id: 60bd03c17b64
-    last_write_checksum: sha1:ac17a877ae9e5108e52e345434cd95956d2482fa
-    pristine_git_object: e5b196d29117338f29c4218f3b019963f5b6d27b
+    last_write_checksum: sha1:b31b30b67bc7667116b91d67aac0b8eee59c4a2e
+    pristine_git_object: 3413b7ec23750b8b75493b7717f0507e23c4f26d
   docs/models/shared/transactionpublicrequesttaxableamount.md:
     id: a29581dd88c9
     last_write_checksum: sha1:e9b9a1a8173cee20fe49cea9bb939e950dbd9cf3
@@ -770,8 +770,8 @@ trackedFiles:
     pristine_git_object: 91102724a50b65eb86bf8eda5c0408b463d81f5c
   docs/models/shared/transactionread.md:
     id: 3a72336fc3be
-    last_write_checksum: sha1:4de19e348f093021cd0ba4ea168a3d530d641f0e
-    pristine_git_object: b8c29d90b84474503c5f68d013d16ade66876b6d
+    last_write_checksum: sha1:74d24f5a11bd8b9bd4d0eb6de701185035be3c05
+    pristine_git_object: 1c8e23deec1d33dcb5e14f02718119889e47a795
   docs/models/shared/transactionrefundstatus.md:
     id: 7793cc975958
     last_write_checksum: sha1:6f5cdf5c1833f792986e6a046ae61c32fa15811d
@@ -866,8 +866,8 @@ trackedFiles:
     pristine_git_object: 798e454e38a807dd9d641438c79199c1d3c55edd
   kintsugi_sdk.gemspec:
     id: 23c95d65a79e
-    last_write_checksum: sha1:ba5fcecce3bd2e45a23fd2df085c32440c8705c4
-    pristine_git_object: 7b761779b26cbda5c6ba243de98a56209e5e73f9
+    last_write_checksum: sha1:267e252b7f4f34d47ce064ced482423464a763a7
+    pristine_git_object: 3f69cd1fe671038da630716767475608aab72b57
   lib/crystalline.rb:
     id: eca767cf937a
     last_write_checksum: sha1:b6ec0a2833f58ba9a6f07c9637fdca05e59006d3
@@ -1614,8 +1614,8 @@ trackedFiles:
     pristine_git_object: ad074bd21140f035b6abd19bde83634a858a3773
   lib/kintsugi_sdk/models/shared/exemptionsourceenum.rb:
     id: 26f159f10d94
-    last_write_checksum: sha1:f75d98ff084184d548dc534e6dd7ceb439832cd5
-    pristine_git_object: f4141f72813172426d0ade5fcab1143bb19e3cc9
+    last_write_checksum: sha1:bf3a5aeb12108d312d3fac45e42c7e56c835acb3
+    pristine_git_object: 610d58ae1e5421709ecb38c0f72517737d870971
   lib/kintsugi_sdk/models/shared/exemptionsourceenum.rbi:
     id: 1df1ee37e3d9
     last_write_checksum: sha1:7f9229ffacbe2a9d5a9a7511288965d4250b8339
@@ -1670,8 +1670,8 @@ trackedFiles:
     pristine_git_object: e6f9572261315bbb8c1196d9bbc2f8adf1c00321
   lib/kintsugi_sdk/models/shared/nexusresponse.rb:
     id: 13435de075c9
-    last_write_checksum: sha1:9b0ed37478b3650aa895ce94e091a0b5b6b90c81
-    pristine_git_object: 9a77ab532671ad787bb0c2c6a1f2bdf904822c79
+    last_write_checksum: sha1:4ee455bc05b4b30564f19d176517a72df44eb105
+    pristine_git_object: bfa8aaad8d4a7494c2746e7eefc3cefc094c796f
   lib/kintsugi_sdk/models/shared/nexusresponse.rbi:
     id: 13d34f65abe7
     last_write_checksum: sha1:8cd8af1a19de00680d35da66d90e4d284d41a1b0
@@ -1830,8 +1830,8 @@ trackedFiles:
     pristine_git_object: 93235836320f2d4b6dd43fb4bd84eabfc8031d72
   lib/kintsugi_sdk/models/shared/sourceenum.rb:
     id: d2d7aad36e99
-    last_write_checksum: sha1:79edcfee09e60312f99080e2789498176cbaffbc
-    pristine_git_object: b778d73b0d6505eb27b90fe301161b20f92905cb
+    last_write_checksum: sha1:8380606db73d5087171fb75ed08b0644b8f5e34e
+    pristine_git_object: 65bf47fb8c8e94c277179da7dc04c0c323cf9b5b
   lib/kintsugi_sdk/models/shared/sourceenum.rbi:
     id: 0f0e4b39bc8b
     last_write_checksum: sha1:fe5f846b606c34464151f1a705f62ff9d7786018
@@ -1958,8 +1958,8 @@ trackedFiles:
     pristine_git_object: 87c544794b77e8ca73d13a43bd2056c4d79721c4
   lib/kintsugi_sdk/models/shared/taxtypeenum.rb:
     id: 989f62ea334b
-    last_write_checksum: sha1:8ead476b421883754c59e63e35446f3d326743cd
-    pristine_git_object: bd94f21fced731010a95e5b723dd424a8c95b4a5
+    last_write_checksum: sha1:4248cef54b64c40e2ac48c595631c720e6d20b5a
+    pristine_git_object: 532ce13aff2d36e49c0e67077331e50d4b10f34e
   lib/kintsugi_sdk/models/shared/taxtypeenum.rbi:
     id: 44210486fd75
     last_write_checksum: sha1:fcc9c5addddef33919e070b3679bc99ac0689531
@@ -2054,12 +2054,12 @@ trackedFiles:
     pristine_git_object: 5c9c45a8571371d7bedb18959886e29c96b6b2c0
   lib/kintsugi_sdk/models/shared/transactionestimatepublicrequest.rb:
     id: 2bd80b842b24
-    last_write_checksum: sha1:58e4432c79ab82e0f3f32a862b23fa3cf29cf379
-    pristine_git_object: 6efc08bbf445e441eb85f4152e64fe37928882a1
+    last_write_checksum: sha1:4321ea58339d279396a8c9170ff3525c1afd4b61
+    pristine_git_object: faa748729e2a1a61737414577b3bc9c8333eb316
   lib/kintsugi_sdk/models/shared/transactionestimatepublicrequest.rbi:
     id: a1cd853f27a5
-    last_write_checksum: sha1:50a29fc5ec5b191e3749747e304cf384ab157607
-    pristine_git_object: c79e270c1101a24030712e818310ca82f5e7ab27
+    last_write_checksum: sha1:c96b2f0ac250eb477837771d0fabaf9dca34fdff
+    pristine_git_object: 55e6a338e0edc9cf64e568352799630fa71f13f2
   lib/kintsugi_sdk/models/shared/transactionestimateresponse.rb:
     id: 38ea12b2a3b4
     last_write_checksum: sha1:572d20bf006cc584b431eb396b2542e418722c88
@@ -2286,20 +2286,20 @@ trackedFiles:
     pristine_git_object: 12bf8796378792a788b410b092922685cded8803
   lib/kintsugi_sdk/models/shared/transactionitemread.rb:
     id: 0b816e1e7c14
-    last_write_checksum: sha1:f3197859c3d91c95d58e54c68dcaf87a5c19b0bc
-    pristine_git_object: b2d4c51217a04dae29dc2fc57ba4decd3793fdc9
+    last_write_checksum: sha1:57e7529ce0f17b400ed994d605868f2b9f7340bd
+    pristine_git_object: 92cdff23c9b80456ef4c4e286cd66d12a73e430b
   lib/kintsugi_sdk/models/shared/transactionitemread.rbi:
     id: 43c61132cd30
     last_write_checksum: sha1:9df967480427b13324120f37a8a0105d10a536a2
     pristine_git_object: 220c9e15a91529ee51af134386179e57f7080cab
   lib/kintsugi_sdk/models/shared/transactionpublicrequest.rb:
     id: 2f7ea14699b1
-    last_write_checksum: sha1:c02c5020f4294d1f034ac11d576e84aa09821b4d
-    pristine_git_object: 8a02c205e34ea699ea19556271a7a956a56de7f6
+    last_write_checksum: sha1:a42f0634a5047c87f40b44352302498a0cbee87a
+    pristine_git_object: 6721b38f7ce6a66601ac87788cfe78ff88e04a06
   lib/kintsugi_sdk/models/shared/transactionpublicrequest.rbi:
     id: a587d3874043
-    last_write_checksum: sha1:b16eeb0b0150fce7f8dfa0978309032082aae6b5
-    pristine_git_object: 7e7bb0fd5551416d0fd175405b8036284778d714
+    last_write_checksum: sha1:a7768657949d2763580ba7b039517b19c46c15dc
+    pristine_git_object: 38fbbac1b65adc32ca1107c44d24eb46d2be4fa2
   lib/kintsugi_sdk/models/shared/transactionpublicrequest_tax_rate_calculated.rb:
     id: 3b19f8146346
     last_write_checksum: sha1:60f60ebc432cc3b9a4d470c4595453c167263090
@@ -2358,8 +2358,8 @@ trackedFiles:
     pristine_git_object: 41cc9a7a1fd3fa13101fe01da8913a0b9c66d145
   lib/kintsugi_sdk/models/shared/transactionread.rb:
     id: be69a0b981d3
-    last_write_checksum: sha1:c3cac6db6c5d88a91c8290d7b9f9574cd8671855
-    pristine_git_object: 918c24bdf43102a56b0169efa3299564a28d5c37
+    last_write_checksum: sha1:0b5d6083d194a13a31e718c70a9e905532c94c40
+    pristine_git_object: 4cfced6360dcef2ff354fdcd2fdb22adca4bdb0e
   lib/kintsugi_sdk/models/shared/transactionread.rbi:
     id: c256a14216f7
     last_write_checksum: sha1:85ef9c825e20eb3b17c5d5a8f46443afbc7d3dab
@@ -2514,8 +2514,8 @@ trackedFiles:
     pristine_git_object: 9c2396d8ba568394a25c5e01b74c93e3045c5abe
   lib/kintsugi_sdk/sdkconfiguration.rb:
     id: a40583fa0346
-    last_write_checksum: sha1:4856a34b26e80724260c9e6749c1adaceed71f6f
-    pristine_git_object: b8886188e31a7f1444d008e2ac7722117d0854ae
+    last_write_checksum: sha1:508703c60178742d51f827a59487044a25dc4aa3
+    pristine_git_object: ff6bbb520d8af9817378d6c2125607163b37218c
   lib/kintsugi_sdk/sdkconfiguration.rbi:
     id: 1c402ef0cb0d
     last_write_checksum: sha1:b850b2b64a2bba1150dce2dde3e1a1170aced613
@@ -3090,7 +3090,7 @@ examples:
         "400":
           application/json: {"detail": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Ruby SDK Changes:\n* `open_api_sdk.customers.list()`:  `response.items[].source` **Changed** (Breaking ⚠️)\n* `open_api_sdk.customers.create()`: \n  *  `request.customer_create.source` **Changed**\n  *  `response.source` **Changed** (Breaking ⚠️)\n* `open_api_sdk.customers.get_by_external_id()`:  `response.source` **Changed** (Breaking ⚠️)\n* `open_api_sdk.customers.get()`:  `response.source` **Changed** (Breaking ⚠️)\n* `open_api_sdk.customers.update()`: \n  *  `request.customer_update.source` **Changed**\n  *  `response.source` **Changed** (Breaking ⚠️)\n* `open_api_sdk.customers.get_transactions()`:  `response.union(Array<TransactionRead>)[]` **Changed** (Breaking ⚠️)\n* `open_api_sdk.customers.create_transaction()`: \n  *  `request.transaction_create` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `open_api_sdk.exemptions.list()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `open_api_sdk.exemptions.create()`: \n  *  `request.exemption_create` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `open_api_sdk.exemptions.get()`:  `response` **Changed** (Breaking ⚠️)\n* `open_api_sdk.exemptions.get_attachments()`:  `response.[].related_entity_type` **Changed** (Breaking ⚠️)\n* `open_api_sdk.exemptions.upload_certificate()`:  `response.related_entity_type` **Changed** (Breaking ⚠️)\n* `open_api_sdk.nexus.list()`:  `response.union(Page_NexusResponse_).items[]` **Changed** (Breaking ⚠️)\n* `open_api_sdk.products.get()`:  `response.source` **Changed** (Breaking ⚠️)\n* `open_api_sdk.products.update()`:  `response.source` **Changed** (Breaking ⚠️)\n* `open_api_sdk.tax_estimation.estimate_tax()`: \n  *  `request.transaction_estimate_public_request.source` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `open_api_sdk.transactions.list()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `open_api_sdk.transactions.create()`: \n  *  `request.transaction_public_request` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `open_api_sdk.transactions.get_by_external_id()`:  `response` **Changed** (Breaking ⚠️)\n* `open_api_sdk.transactions.get_by_filing_id()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `open_api_sdk.transactions.get_by_id()`:  `response` **Changed** (Breaking ⚠️)\n* `open_api_sdk.transactions.update()`: \n  *  `request.transaction_update` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n"
+releaseNotes: "## Ruby SDK Changes:\n* `open_api_sdk.customers.list()`:  `response.items[].source.enum(zoho_billing)` **Added** (Breaking ⚠️)\n* `open_api_sdk.customers.create()`: \n  *  `request.customer_create.source.enum(zoho_billing)` **Added**\n  *  `response.source.enum(zoho_billing)` **Added** (Breaking ⚠️)\n* `open_api_sdk.customers.get_by_external_id()`:  `response.source.enum(zoho_billing)` **Added** (Breaking ⚠️)\n* `open_api_sdk.customers.get()`:  `response.source.enum(zoho_billing)` **Added** (Breaking ⚠️)\n* `open_api_sdk.customers.update()`: \n  *  `request.customer_update.source.enum(zoho_billing)` **Added**\n  *  `response.source.enum(zoho_billing)` **Added** (Breaking ⚠️)\n* `open_api_sdk.customers.get_transactions()`:  `response.union(Array<TransactionRead>)[]` **Changed** (Breaking ⚠️)\n* `open_api_sdk.customers.create_transaction()`: \n  *  `request.transaction_create` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `open_api_sdk.exemptions.create()`:  `response.customer.source.enum(zoho_billing)` **Added** (Breaking ⚠️)\n* `open_api_sdk.nexus.list()`:  `response.union(Page_NexusResponse_).items[].tax_type.enum(lease_tax)` **Added** (Breaking ⚠️)\n* `open_api_sdk.products.get()`:  `response.source.enum(zoho_billing)` **Added** (Breaking ⚠️)\n* `open_api_sdk.products.update()`:  `response.source.enum(zoho_billing)` **Added** (Breaking ⚠️)\n* `open_api_sdk.tax_estimation.estimate_tax()`: \n  *  `request.transaction_estimate_public_request` **Changed**\n  *  `response.source.enum(zoho_billing)` **Added** (Breaking ⚠️)\n* `open_api_sdk.transactions.list()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `open_api_sdk.transactions.create()`: \n  *  `request.transaction_public_request` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `open_api_sdk.transactions.get_by_external_id()`:  `response` **Changed** (Breaking ⚠️)\n* `open_api_sdk.transactions.get_by_filing_id()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `open_api_sdk.transactions.get_by_id()`:  `response` **Changed** (Breaking ⚠️)\n* `open_api_sdk.transactions.update()`: \n  *  `request.transaction_update` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n"
 generatedFiles:
   - .gitattributes
   - .rubocop.yml
