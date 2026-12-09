@@ -133,11 +133,11 @@ module KintsugiSDK
         field :store_name, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('store_name') } }
         # Whether this transaction was deferred (rolled over) from a prior filing period.
         field :is_deferred_transaction, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('is_deferred_transaction') } }
-        # Recoverable input VAT across this transaction's lines, in the transaction's currency. 0.00 for sales and outside the EU and UK.
+        # Recoverable input VAT or Canada ITC/ITR across this transaction's lines, in the transaction's currency. 0.00 for sales and outside EU/UK Input VAT and Canada reclaim countries.
         field :total_recoverable_input_vat, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('total_recoverable_input_vat') } }
-        # Recoverable input VAT across this transaction's lines in the destination currency. Null when the transaction is unconverted.
+        # Recoverable input VAT or Canada ITC/ITR across this transaction's lines in the destination currency. Null when the transaction is unconverted, or when every Canada line has no IMPORTED GST/HST/QST item with a converted amount.
         field :converted_total_recoverable_input_vat, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('converted_total_recoverable_input_vat') } }
-        # Pro-rata coefficient 0-100 used to scale recoverable input VAT on this purchase. Null for sales and outside the EU and UK. 100 when the organization has no partial exemption rate for the tax-point year.
+        # Pro-rata coefficient 0-100 used to scale recoverable input VAT or Canada ITC/ITR on this purchase. Null for sales and outside EU/UK Input VAT and Canada reclaim countries. 100 when the organization has no partial exemption rate for the tax-point year.
         field :input_vat_recovery_rate, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('input_vat_recovery_rate') } }
         # Customer information associated with the transaction.
         field :customer, Crystalline::Nilable.new(Models::Shared::CustomerRead), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('customer') } }
