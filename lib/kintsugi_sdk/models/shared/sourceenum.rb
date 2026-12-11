@@ -70,6 +70,7 @@ module KintsugiSDK
           SHOPWARE = new('SHOPWARE')
           ZOHO = new('ZOHO')
           ZOHO_BOOKS = new('ZOHO_BOOKS')
+          ZOHO_BILLING = new('ZOHO_BILLING')
           SAGE_INTACCT = new('SAGE-INTACCT')
           AIRWALLEX = new('AIRWALLEX')
           ORB = new('ORB')
