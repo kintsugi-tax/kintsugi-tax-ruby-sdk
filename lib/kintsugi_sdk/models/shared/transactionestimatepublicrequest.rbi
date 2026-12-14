@@ -18,6 +18,8 @@ class KintsugiSDK::Models::Shared::TransactionEstimatePublicRequest
   def transaction_items=(str_); end
   def addresses(); end
   def addresses=(str_); end
+  def direction(); end
+  def direction=(str_); end
   def description(); end
   def description=(str_); end
   def source(); end
