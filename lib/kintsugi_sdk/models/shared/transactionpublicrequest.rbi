@@ -22,6 +22,8 @@ class KintsugiSDK::Models::Shared::TransactionPublicRequest
   def customer=(str_); end
   def type(); end
   def type=(str_); end
+  def direction(); end
+  def direction=(str_); end
   def total_amount(); end
   def total_amount=(str_); end
   def total_tax_amount_imported(); end

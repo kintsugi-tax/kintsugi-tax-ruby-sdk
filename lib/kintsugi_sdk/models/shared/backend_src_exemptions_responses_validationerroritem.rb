@@ -19,13 +19,13 @@ module KintsugiSDK
         field :loc, Crystalline::Array.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('loc'), required: true } }
         # Error message
         field :msg, ::String, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('msg'), required: true } }
-        # Invalid input value
-        field :input, ::Object, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('input'), required: true } }
-        # Additional context
-        field :ctx, Crystalline::Hash.new(::Symbol, ::Object), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('ctx'), required: true } }
+        # Invalid input value. Always sent, and null when the error has no input.
+        field :input, Crystalline::Nilable.new(::Object), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('input') } }
+        # Additional context. An empty object when the error has no context.
+        field :ctx, Crystalline::Nilable.new(Crystalline::Hash.new(::Symbol, ::Object)), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('ctx') } }
 
-        sig { params(type: ::String, loc: T::Array[::String], msg: ::String, input: ::Object, ctx: T::Hash[::Symbol, ::Object]).void }
-        def initialize(type:, loc:, msg:, input:, ctx:)
+        sig { params(type: ::String, loc: T::Array[::String], msg: ::String, input: T.nilable(::Object), ctx: T.nilable(T::Hash[::Symbol, ::Object])).void }
+        def initialize(type:, loc:, msg:, input: nil, ctx: nil)
           @type = type
           @loc = loc
           @msg = msg

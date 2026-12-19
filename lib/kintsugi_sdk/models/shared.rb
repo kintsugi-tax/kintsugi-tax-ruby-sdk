@@ -48,6 +48,7 @@ module KintsugiSDK
       autoload :ExemptionSourceEnum, 'kintsugi_sdk/models/shared/exemptionsourceenum.rb'
       autoload :ExemptionStatus, 'kintsugi_sdk/models/shared/exemptionstatus.rb'
       autoload :ExemptionType, 'kintsugi_sdk/models/shared/exemptiontype.rb'
+      autoload :File, 'kintsugi_sdk/models/shared/file.rb'
       autoload :FindThresholdCrossingTransactionState, 'kintsugi_sdk/models/shared/findthresholdcrossingtransactionstate.rb'
       autoload :JurisdictionType, 'kintsugi_sdk/models/shared/jurisdictiontype.rb'
       autoload :NexusResponse, 'kintsugi_sdk/models/shared/nexusresponse.rb'
