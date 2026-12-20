@@ -23,6 +23,8 @@ module KintsugiSDK
         field :transaction_items, Crystalline::Array.new(Models::Shared::TransactionItemEstimateBase), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('transaction_items'), required: true } }
         # List of addresses related to the transaction. At least one BILL_TO or SHIP_TO address must be provided. The address will be validated during estimation, and the transaction may be rejected if the address does not pass validation. The SHIP_TO will be preferred to use for determining tax liability.
         field :addresses, Crystalline::Array.new(Models::Shared::Addresses), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('addresses'), required: true } }
+
+        field :direction, Crystalline::Nilable.new(Models::Shared::TransactionDirectionEnum), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('direction'), 'decoder': ::KintsugiSDK::Utils.enum_from_string(Models::Shared::TransactionDirectionEnum, true) } }
         # An optional description of the transaction.
         field :description, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('description') } }
         # While currently not used, it may be used in the future to determine taxability. The source of the transaction (e.g., OTHER).
@@ -34,13 +36,14 @@ module KintsugiSDK
         # Details about the customer. If the customer is not found, it will be ignored.
         field :customer, Crystalline::Nilable.new(Models::Shared::CustomerBasePublic), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('customer') } }
 
-        sig { params(date: ::DateTime, external_id: ::String, currency: Models::Shared::CurrencyEnum, transaction_items: T::Array[Models::Shared::TransactionItemEstimateBase], addresses: T::Array[Models::Shared::Addresses], description: T.nilable(::String), source: T.nilable(Models::Shared::SourceEnum), marketplace: T.nilable(T::Boolean), customer: T.nilable(Models::Shared::CustomerBasePublic)).void }
-        def initialize(date:, external_id:, currency:, transaction_items:, addresses:, description: nil, source: nil, marketplace: nil, customer: nil)
+        sig { params(date: ::DateTime, external_id: ::String, currency: Models::Shared::CurrencyEnum, transaction_items: T::Array[Models::Shared::TransactionItemEstimateBase], addresses: T::Array[Models::Shared::Addresses], direction: T.nilable(Models::Shared::TransactionDirectionEnum), description: T.nilable(::String), source: T.nilable(Models::Shared::SourceEnum), marketplace: T.nilable(T::Boolean), customer: T.nilable(Models::Shared::CustomerBasePublic)).void }
+        def initialize(date:, external_id:, currency:, transaction_items:, addresses:, direction: nil, description: nil, source: nil, marketplace: nil, customer: nil)
           @date = date
           @external_id = external_id
           @currency = currency
           @transaction_items = transaction_items
           @addresses = addresses
+          @direction = direction
           @description = description
           @source = source
           @marketplace = marketplace
@@ -55,6 +58,7 @@ module KintsugiSDK
           return false unless @currency == other.currency
           return false unless @transaction_items == other.transaction_items
           return false unless @addresses == other.addresses
+          return false unless @direction == other.direction
           return false unless @description == other.description
           return false unless @source == other.source
           return false unless @marketplace == other.marketplace
