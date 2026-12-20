@@ -1,0 +1,482 @@
+overlay: 1.0.0
+info:
+  title: Tenanted public SDK overlay
+  version: 2026-12-12
+actions:
+  # Pin Tenanted Api-Version defaults to the documented 2026-12-12 release.
+  # Group Tenanted operations under a distinct SDK namespace so existing v1 method names stay stable.
+  # Do not invent endpoints or rewrite paths.
+  - target: $["paths"]["/addresses/suggestions"]["post"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/addresses/suggestions"]["post"]
+    update:
+      x-speakeasy-group: tenanted.addresses
+  - target: $["paths"]["/addresses/validate"]["post"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/addresses/validate"]["post"]
+    update:
+      x-speakeasy-group: tenanted.addresses
+  - target: $["paths"]["/api-keys"]["get"]["parameters"][4]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/api-keys"]["get"]
+    update:
+      x-speakeasy-group: tenanted.apiKeys
+  - target: $["paths"]["/api-keys"]["post"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/api-keys"]["post"]
+    update:
+      x-speakeasy-group: tenanted.apiKeys
+  - target: $["paths"]["/api-keys/{api_key_id}"]["patch"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/api-keys/{api_key_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.apiKeys
+  - target: $["paths"]["/api-keys/{api_key_id}"]["delete"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/api-keys/{api_key_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.apiKeys
+  - target: $["paths"]["/attachments"]["get"]["parameters"][2]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/attachments"]["get"]
+    update:
+      x-speakeasy-group: tenanted.attachments
+  - target: $["paths"]["/connections"]["get"]["parameters"][6]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/connections"]["get"]
+    update:
+      x-speakeasy-group: tenanted.connections
+  - target: $["paths"]["/connections/{conn_id}/enable-tax-collection"]["post"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/connections/{conn_id}/enable-tax-collection"]["post"]
+    update:
+      x-speakeasy-group: tenanted.connections
+  - target: $["paths"]["/credits"]["get"]["parameters"][3]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/credits"]["get"]
+    update:
+      x-speakeasy-group: tenanted.credits
+  - target: $["paths"]["/credits"]["post"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/credits"]["post"]
+    update:
+      x-speakeasy-group: tenanted.credits
+  - target: $["paths"]["/customers"]["get"]["parameters"][9]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/customers"]["get"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/customers"]["post"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/customers"]["post"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/customers/{customer_id}"]["get"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/customers/{customer_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/customers/{customer_id}"]["patch"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/customers/{customer_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/customers/{customer_id}"]["delete"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/customers/{customer_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/customers/{customer_id}/tax-registrations"]["post"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/customers/{customer_id}/tax-registrations"]["post"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/exemption-requests"]["get"]["parameters"][2]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/exemption-requests"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptionRequests
+  - target: $["paths"]["/exemption-requests"]["post"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/exemption-requests"]["post"]
+    update:
+      x-speakeasy-group: tenanted.exemptionRequests
+  - target: $["paths"]["/exemption-requests/{request_id}/certificates"]["get"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/exemption-requests/{request_id}/certificates"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptionRequests
+  - target: $["paths"]["/exemption-requests/{request_id}/resend"]["post"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/exemption-requests/{request_id}/resend"]["post"]
+    update:
+      x-speakeasy-group: tenanted.exemptionRequests
+  - target: $["paths"]["/exemptions"]["get"]["parameters"][15]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/exemptions"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions"]["post"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/exemptions"]["post"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions/{exemption_id}"]["get"]["parameters"][2]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/exemptions/{exemption_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions/{exemption_id}"]["patch"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/exemptions/{exemption_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions/{exemption_id}"]["delete"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/exemptions/{exemption_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions/{exemption_id}/certificates"]["post"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/exemptions/{exemption_id}/certificates"]["post"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions/{exemption_id}/certificates/{certificate_id}"]["get"]["parameters"][2]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/exemptions/{exemption_id}/certificates/{certificate_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/filings"]["get"]["parameters"][18]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/filings"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/backFilingRequest"]["post"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/filings/backFilingRequest"]["post"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/backFilingRequest/options"]["get"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/filings/backFilingRequest/options"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/backFilingTerms/current"]["get"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/filings/backFilingTerms/current"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/summary"]["get"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/filings/summary"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/{filing_id}"]["get"]["parameters"][2]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/filings/{filing_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/{filing_id}/approve"]["post"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/filings/{filing_id}/approve"]["post"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/{filing_id}/paymentInstructions"]["get"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/filings/{filing_id}/paymentInstructions"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/imports/template"]["get"]["parameters"][4]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/imports/template"]["get"]
+    update:
+      x-speakeasy-group: tenanted.imports
+  - target: $["paths"]["/imports/validate"]["post"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/imports/validate"]["post"]
+    update:
+      x-speakeasy-group: tenanted.imports
+  - target: $["paths"]["/imports/{import_id}"]["get"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/imports/{import_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.imports
+  - target: $["paths"]["/imports/{import_id}/error-file"]["get"]["parameters"][2]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/imports/{import_id}/error-file"]["get"]
+    update:
+      x-speakeasy-group: tenanted.imports
+  - target: $["paths"]["/imports/{import_id}/ingest"]["post"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/imports/{import_id}/ingest"]["post"]
+    update:
+      x-speakeasy-group: tenanted.imports
+  - target: $["paths"]["/nexus"]["get"]["parameters"][12]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/nexus"]["get"]
+    update:
+      x-speakeasy-group: tenanted.nexus
+  - target: $["paths"]["/nexus/{nexus_id}"]["get"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/nexus/{nexus_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.nexus
+  - target: $["paths"]["/organization-details"]["get"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/organization-details"]["get"]
+    update:
+      x-speakeasy-group: tenanted.organizations
+  - target: $["paths"]["/organization-details"]["patch"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/organization-details"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.organizations
+  - target: $["paths"]["/organizations"]["get"]["parameters"][7]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/organizations"]["get"]
+    update:
+      x-speakeasy-group: tenanted.organizations
+  - target: $["paths"]["/physical-nexus"]["get"]["parameters"][6]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/physical-nexus"]["get"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/physical-nexus"]["post"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/physical-nexus"]["post"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/physical-nexus/categories"]["get"]["parameters"][2]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/physical-nexus/categories"]["get"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["get"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["patch"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["delete"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/products"]["get"]["parameters"][9]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/products"]["get"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products"]["post"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/products"]["post"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products/bulk-approve"]["post"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/products/bulk-approve"]["post"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products/categories"]["get"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/products/categories"]["get"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products/{product_id}"]["get"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/products/{product_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products/{product_id}"]["patch"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/products/{product_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products/{product_id}"]["delete"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/products/{product_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/registration-jurisdiction-fields"]["get"]["parameters"][2]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/registration-jurisdiction-fields"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registration-jurisdictions"]["get"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/registration-jurisdictions"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations"]["get"]["parameters"][10]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/registrations"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations"]["post"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/registrations"]["post"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations/{registration_id}"]["get"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/registrations/{registration_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations/{registration_id}"]["patch"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/registrations/{registration_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations/{registration_id}/attachments"]["post"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/registrations/{registration_id}/attachments"]["post"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations/{registration_id}/deregister"]["post"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/registrations/{registration_id}/deregister"]["post"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations/{registration_id}/oss-countries"]["get"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/registrations/{registration_id}/oss-countries"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/tax-estimations"]["post"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/tax-estimations"]["post"]
+    update:
+      x-speakeasy-group: tenanted.taxEstimations
+  - target: $["paths"]["/transactions"]["get"]["parameters"][32]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/transactions"]["get"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions"]["post"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/transactions"]["post"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/archive"]["post"]["parameters"][0]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/transactions/archive"]["post"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/filings/{filing_id}"]["get"]["parameters"][5]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/transactions/filings/{filing_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/{transaction_id}"]["get"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/transactions/{transaction_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/{transaction_id}"]["put"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/transactions/{transaction_id}"]["put"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/{transaction_id}"]["patch"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/transactions/{transaction_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/{transaction_id}/related"]["get"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/transactions/{transaction_id}/related"]["get"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/{transaction_id}/tax-only"]["patch"]["parameters"][1]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/transactions/{transaction_id}/tax-only"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/users"]["get"]["parameters"][2]["schema"]
+    update:
+      default: "2026-12-12"
+  - target: $["paths"]["/users"]["get"]
+    update:
+      x-speakeasy-group: tenanted.users

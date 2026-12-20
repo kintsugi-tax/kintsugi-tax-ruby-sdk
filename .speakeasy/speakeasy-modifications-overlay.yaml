@@ -36,7 +36,7 @@ actions:
       created_at: 1752088793616
       reviewed_at: 1752088815110
       type: method-name
-  - target: $["paths"]["/v1/products/categories/"]["get"]
+  - target: $["paths"]["/v1/products/categories"]["get"]
     update:
       x-speakeasy-name-override: listCategories
     x-speakeasy-metadata:
@@ -82,7 +82,7 @@ actions:
       created_at: 1752088793616
       reviewed_at: 1752088815110
       type: method-name
-  - target: $["paths"]["/v1/products/"]["get"]
+  - target: $["paths"]["/v1/products"]["get"]
     update:
       x-speakeasy-name-override: list
     x-speakeasy-metadata:
@@ -121,7 +121,7 @@ actions:
       created_at: 1752088793616
       reviewed_at: 1752088815110
       type: method-name
-  - target: $["paths"]["/v1/products/"]["post"]
+  - target: $["paths"]["/v1/products"]["post"]
     update:
       x-speakeasy-name-override: create
     x-speakeasy-metadata:
@@ -262,4 +262,18 @@ actions:
       before: sdk.Exemptions.get_exemptions_v1_exemptions_get()
       created_at: 1752088793616
       reviewed_at: 1752088815111
+      type: method-name
+  - target: $["paths"]["/v1/transactions/{original_transaction_id}/credit_notes"]["post"]
+    update:
+      x-speakeasy-name-override: createCreditNote
+    x-speakeasy-metadata:
+      after: sdk.transactions.createCreditNote()
+      before: sdk.Transactions.POST_create_credit_note_by_transaction_id()
+      type: method-name
+  - target: $["paths"]["/v1/transactions/{original_transaction_id}/credit_notes/{credit_note_id}"]["put"]
+    update:
+      x-speakeasy-name-override: updateCreditNote
+    x-speakeasy-metadata:
+      after: sdk.transactions.updateCreditNote()
+      before: sdk.Transactions.PUT_update_credit_note_by_transaction_id()
       type: method-name

@@ -1,0 +1,353 @@
+overlay: 1.0.0
+info:
+  title: Preserve v1 global API key security after merging Tenanted
+  version: 1.0.0
+actions:
+  # Keep the existing v1 constructor argument api_key_header by exposing an
+  # un-namespaced APIKeyHeader scheme and using it as the document default.
+  # Tenanted operations keep their own Api-Key / HTTPBearer requirements.
+  - target: $.components.securitySchemes
+    update:
+      APIKeyHeader:
+        type: apiKey
+        name: X-API-KEY
+        in: header
+  - target: $
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $.components.securitySchemes.tenanted_APIKeyHeader
+    update:
+      x-speakeasy-name-override: TenantedAPIKeyHeader
+  - target: $["paths"]["/v1/address_validation/search"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/address_validation/search"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/address_validation/suggestions"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/address_validation/suggestions"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/customers"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/customers"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/customers"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/customers"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/customers/external/{external_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/customers/external/{external_id}"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/customers/{customer_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/customers/{customer_id}"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/customers/{customer_id}"]["put"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/customers/{customer_id}"]["put"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/customers/{customer_id}/tax-registrations"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/customers/{customer_id}/tax-registrations"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/customers/{customer_id}/transactions"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/customers/{customer_id}/transactions"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/customers/{customer_id}/transactions"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/customers/{customer_id}/transactions"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/exemptions"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/exemptions"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/exemptions"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/exemptions"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/exemptions/partial-certificate-types"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/exemptions/partial-certificate-types"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/exemptions/{exemption_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/exemptions/{exemption_id}"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/exemptions/{exemption_id}/attachments"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/exemptions/{exemption_id}/attachments"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/exemptions/{exemption_id}/attachments"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/exemptions/{exemption_id}/attachments"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/filings"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/filings"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/filings/back-filing-request"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/filings/back-filing-request"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/filings/back-filing-request/options"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/filings/back-filing-request/options"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/filings/back-filing-terms/current"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/filings/back-filing-terms/current"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/filings/registration/{registration_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/filings/registration/{registration_id}"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/filings/{filing_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/filings/{filing_id}"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/filings/{filing_id}/approve"]["put"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/filings/{filing_id}/approve"]["put"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/nexus"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/nexus"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/nexus/physical_nexus"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/nexus/physical_nexus"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/nexus/physical_nexus"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/nexus/physical_nexus"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/nexus/physical_nexus/categories"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/nexus/physical_nexus/categories"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/nexus/physical_nexus/{physical_nexus_id}"]["delete"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/nexus/physical_nexus/{physical_nexus_id}"]["delete"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/nexus/physical_nexus/{physical_nexus_id}"]["put"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/nexus/physical_nexus/{physical_nexus_id}"]["put"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/nexus/{nexus_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/nexus/{nexus_id}"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/products"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/products"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/products"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/products"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/products/categories"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/products/categories"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/products/{product_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/products/{product_id}"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/products/{product_id}"]["put"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/products/{product_id}"]["put"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/registrations"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/registrations"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/registrations"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/registrations"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/registrations/jurisdiction-specific-fields"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/registrations/jurisdiction-specific-fields"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/registrations/jurisdictions"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/registrations/jurisdictions"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/registrations/{registration_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/registrations/{registration_id}"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/registrations/{registration_id}"]["put"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/registrations/{registration_id}"]["put"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/registrations/{registration_id}/attachments"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/registrations/{registration_id}/attachments"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/registrations/{registration_id}/deregister"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/registrations/{registration_id}/deregister"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/registrations/{registration_id}/oss-countries"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/registrations/{registration_id}/oss-countries"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/tax/estimate"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/tax/estimate"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/transactions"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/transactions"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/transactions"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/transactions"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/transactions/archive"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/transactions/archive"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/transactions/external/{external_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/transactions/external/{external_id}"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/transactions/filings/{filing_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/transactions/filings/{filing_id}"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/transactions/{original_transaction_id}/credit_notes"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/transactions/{original_transaction_id}/credit_notes"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/transactions/{original_transaction_id}/credit_notes/{credit_note_id}"]["put"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/transactions/{original_transaction_id}/credit_notes/{credit_note_id}"]["put"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/transactions/{transaction_id}"]["get"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/transactions/{transaction_id}"]["get"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/transactions/{transaction_id}"]["put"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/transactions/{transaction_id}"]["put"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $["paths"]["/v1/transactions/{transaction_id}/tax_only"]["post"]["security"]
+    remove: true
+  - target: $["paths"]["/v1/transactions/{transaction_id}/tax_only"]["post"]
+    update:
+      security:
+        - APIKeyHeader: []
+  - target: $.components.securitySchemes.v1_APIKeyHeader
+    remove: true

@@ -48,6 +48,15 @@ else
 fi
 
 echo ""
+echo "🔎 Step 5: Checking generated public operation set..."
+if command -v python3 >/dev/null 2>&1; then
+    python3 scripts/check_public_surface.py
+else
+    echo "   ❌ python3 is required to verify the public SDK surface"
+    exit 1
+fi
+
+echo ""
 echo "🎉 Ruby SDK generation pipeline completed successfully!"
 echo "=================================================="
 echo ""

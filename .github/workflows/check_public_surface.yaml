@@ -1,0 +1,21 @@
+name: Check public SDK surface
+permissions:
+  contents: read
+"on":
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch: {}
+jobs:
+  check-public-surface:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install check dependencies
+        run: pip install pyyaml
+      - name: Verify generated output.yaml matches public customer and Tenanted surfaces
+        run: python3 scripts/check_public_surface.py
