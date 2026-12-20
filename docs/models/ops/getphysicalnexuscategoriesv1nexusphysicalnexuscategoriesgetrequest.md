@@ -1,0 +1,10 @@
+# GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetRequest
+
+
+## Fields
+
+| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      | Example                                                                          |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `country_code`                                                                   | [T.nilable(Models::V1::CountryCodeEnum)](../../models/shared/countrycodeenum.md) | :heavy_minus_sign:                                                               | N/A                                                                              |                                                                                  |
+| `state_code`                                                                     | *T.nilable(::String)*                                                            | :heavy_minus_sign:                                                               | N/A                                                                              |                                                                                  |
+| `x_organization_id`                                                              | *T.nilable(::String)*                                                            | :heavy_check_mark:                                                               | The unique identifier for the organization making the request                    | org_12345                                                                        |

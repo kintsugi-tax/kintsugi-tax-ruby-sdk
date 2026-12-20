@@ -41,12 +41,14 @@ module KintsugiSDK
 
 
 
-    sig { params(request: Models::Ops::GetCustomersV1Request, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(Models::Shared::PageCustomerRead) }
+    sig { params(request: Models::Ops::GetCustomersV1Request, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(Models::V1::PageCustomerRead) }
     def list(request:, timeout_ms: nil, http_headers: nil)
       # list - Get customers
       # The Get Customers API retrieves
       #     a paginated list of customers based on specified filters.
       #     This API allows searching, filtering by country and state, and sorting the results.
+      #
+      # If set, this operation will use `api_key_header` from the global security.
       url, params = @sdk_configuration.get_server_details
       base_url = Utils.template_url(url, params)
       url = "#{base_url}/v1/customers"
@@ -81,7 +83,7 @@ module KintsugiSDK
           req.headers.merge!(headers)
           req.options.timeout = timeout unless timeout.nil?
           req.params = query_params
-          Utils.configure_request_security(req, security)
+          Utils.configure_request_security(req, security, %i[api_key_header])
           http_headers&.each do |key, value|
             req.headers[key.to_s] = value
           end
@@ -129,7 +131,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Shared::PageCustomerRead)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::PageCustomerRead)
 
           return obj
         else
@@ -144,7 +146,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Errors::ErrorResponse)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::ErrorResponse)
           raise obj
         else
           raise ::KintsugiSDK::Models::Errors::APIError.new(status_code: http_response.status, body: http_response.env.response_body, raw_response: http_response), 'Unknown content type received'
@@ -158,7 +160,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Errors::BackendSrcCustomersResponsesValidationErrorResponse)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::BackendSrcCustomersResponsesValidationErrorResponse)
           raise obj
         else
           raise ::KintsugiSDK::Models::Errors::APIError.new(status_code: http_response.status, body: http_response.env.response_body, raw_response: http_response), 'Unknown content type received'
@@ -172,7 +174,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Errors::ErrorResponse)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::ErrorResponse)
           raise obj
         else
           raise ::KintsugiSDK::Models::Errors::APIError.new(status_code: http_response.status, body: http_response.env.response_body, raw_response: http_response), 'Unknown content type received'
@@ -188,11 +190,13 @@ module KintsugiSDK
     end
 
 
-    sig { params(request: Models::Ops::CreateCustomerV1CustomersPostRequest, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(Models::Shared::CustomerRead) }
+    sig { params(request: Models::Ops::CreateCustomerV1CustomersPostRequest, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(Models::V1::CustomerRead) }
     def create(request:, timeout_ms: nil, http_headers: nil)
       # create - Create customer
       # The Create Customer API enables the creation of a new customer record with essential
       # details like name, contact information, and address, along with optional metadata.
+      #
+      # If set, this operation will use `api_key_header` from the global security.
       url, params = @sdk_configuration.get_server_details
       base_url = Utils.template_url(url, params)
       url = "#{base_url}/v1/customers"
@@ -237,7 +241,7 @@ module KintsugiSDK
           req.body = body
           req.headers.merge!(headers)
           req.options.timeout = timeout unless timeout.nil?
-          Utils.configure_request_security(req, security)
+          Utils.configure_request_security(req, security, %i[api_key_header])
           http_headers&.each do |key, value|
             req.headers[key.to_s] = value
           end
@@ -285,7 +289,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Shared::CustomerRead)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::CustomerRead)
 
           return obj
         else
@@ -300,7 +304,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Errors::ErrorResponse)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::ErrorResponse)
           raise obj
         else
           raise ::KintsugiSDK::Models::Errors::APIError.new(status_code: http_response.status, body: http_response.env.response_body, raw_response: http_response), 'Unknown content type received'
@@ -314,7 +318,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Errors::BackendSrcCustomersResponsesValidationErrorResponse)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::BackendSrcCustomersResponsesValidationErrorResponse)
           raise obj
         else
           raise ::KintsugiSDK::Models::Errors::APIError.new(status_code: http_response.status, body: http_response.env.response_body, raw_response: http_response), 'Unknown content type received'
@@ -328,7 +332,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Errors::ErrorResponse)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::ErrorResponse)
           raise obj
         else
           raise ::KintsugiSDK::Models::Errors::APIError.new(status_code: http_response.status, body: http_response.env.response_body, raw_response: http_response), 'Unknown content type received'
@@ -344,12 +348,14 @@ module KintsugiSDK
     end
 
 
-    sig { params(request: Models::Ops::GetCustomerByExternalIdV1CustomersExternalExternalIdGetRequest, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(Models::Shared::CustomerRead) }
+    sig { params(request: Models::Ops::GetCustomerByExternalIdV1CustomersExternalExternalIdGetRequest, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(Models::V1::CustomerRead) }
     def get_by_external_id(request:, timeout_ms: nil, http_headers: nil)
       # get_by_external_id - Get customer by external id
       # The Get Customer By External ID API retrieves the details of a single customer using
       # their external identifier. This endpoint is useful for accessing customer data when only
       # an external ID is available.
+      #
+      # If set, this operation will use `api_key_header` from the global security.
       url, params = @sdk_configuration.get_server_details
       base_url = Utils.template_url(url, params)
       url = Utils.generate_url(
@@ -387,7 +393,7 @@ module KintsugiSDK
         http_response = T.must(connection).get(url) do |req|
           req.headers.merge!(headers)
           req.options.timeout = timeout unless timeout.nil?
-          Utils.configure_request_security(req, security)
+          Utils.configure_request_security(req, security, %i[api_key_header])
           http_headers&.each do |key, value|
             req.headers[key.to_s] = value
           end
@@ -435,7 +441,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Shared::CustomerRead)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::CustomerRead)
 
           return obj
         else
@@ -450,7 +456,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Errors::HTTPValidationError)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::HTTPValidationError)
           raise obj
         else
           raise ::KintsugiSDK::Models::Errors::APIError.new(status_code: http_response.status, body: http_response.env.response_body, raw_response: http_response), 'Unknown content type received'
@@ -466,12 +472,14 @@ module KintsugiSDK
     end
 
 
-    sig { params(request: Models::Ops::GetCustomerByIdV1CustomersCustomerIdGetRequest, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(Models::Shared::CustomerRead) }
+    sig { params(request: Models::Ops::GetCustomerByIdV1CustomersCustomerIdGetRequest, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(Models::V1::CustomerRead) }
     def get(request:, timeout_ms: nil, http_headers: nil)
       # get - Get customer by id
       # The Get Customer By ID API retrieves the details of a single customer
       #     using their unique identifier. It returns customer-specific data,
       #     including contact information, address, name and metadata, etc.
+      #
+      # If set, this operation will use `api_key_header` from the global security.
       url, params = @sdk_configuration.get_server_details
       base_url = Utils.template_url(url, params)
       url = Utils.generate_url(
@@ -509,7 +517,7 @@ module KintsugiSDK
         http_response = T.must(connection).get(url) do |req|
           req.headers.merge!(headers)
           req.options.timeout = timeout unless timeout.nil?
-          Utils.configure_request_security(req, security)
+          Utils.configure_request_security(req, security, %i[api_key_header])
           http_headers&.each do |key, value|
             req.headers[key.to_s] = value
           end
@@ -557,7 +565,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Shared::CustomerRead)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::CustomerRead)
 
           return obj
         else
@@ -572,7 +580,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Errors::HTTPValidationError)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::HTTPValidationError)
           raise obj
         else
           raise ::KintsugiSDK::Models::Errors::APIError.new(status_code: http_response.status, body: http_response.env.response_body, raw_response: http_response), 'Unknown content type received'
@@ -588,12 +596,14 @@ module KintsugiSDK
     end
 
 
-    sig { params(request: Models::Ops::UpdateCustomerV1CustomersCustomerIdPutRequest, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(Models::Shared::CustomerRead) }
+    sig { params(request: Models::Ops::UpdateCustomerV1CustomersCustomerIdPutRequest, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(Models::V1::CustomerRead) }
     def update(request:, timeout_ms: nil, http_headers: nil)
       # update - Update customer
       # The Update Customer API allows you to modify an existing customer's
       #     information using their unique identifier,
       #     enabling updates to their details as needed.
+      #
+      # If set, this operation will use `api_key_header` from the global security.
       url, params = @sdk_configuration.get_server_details
       base_url = Utils.template_url(url, params)
       url = Utils.generate_url(
@@ -643,7 +653,7 @@ module KintsugiSDK
           req.body = body
           req.headers.merge!(headers)
           req.options.timeout = timeout unless timeout.nil?
-          Utils.configure_request_security(req, security)
+          Utils.configure_request_security(req, security, %i[api_key_header])
           http_headers&.each do |key, value|
             req.headers[key.to_s] = value
           end
@@ -691,7 +701,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Shared::CustomerRead)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::CustomerRead)
 
           return obj
         else
@@ -706,7 +716,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Errors::ErrorResponse)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::ErrorResponse)
           raise obj
         else
           raise ::KintsugiSDK::Models::Errors::APIError.new(status_code: http_response.status, body: http_response.env.response_body, raw_response: http_response), 'Unknown content type received'
@@ -720,7 +730,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Errors::BackendSrcCustomersResponsesValidationErrorResponse)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::BackendSrcCustomersResponsesValidationErrorResponse)
           raise obj
         else
           raise ::KintsugiSDK::Models::Errors::APIError.new(status_code: http_response.status, body: http_response.env.response_body, raw_response: http_response), 'Unknown content type received'
@@ -734,7 +744,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Errors::ErrorResponse)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::ErrorResponse)
           raise obj
         else
           raise ::KintsugiSDK::Models::Errors::APIError.new(status_code: http_response.status, body: http_response.env.response_body, raw_response: http_response), 'Unknown content type received'
@@ -750,10 +760,12 @@ module KintsugiSDK
     end
 
 
-    sig { params(request: Models::Ops::GetTransactionsByCustomerRequest, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(T.any(T::Array[Models::Shared::TransactionRead], Models::Shared::PageTransactionRead)) }
+    sig { params(request: Models::Ops::GetTransactionsByCustomerRequest, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(T.any(T::Array[Models::V1::TransactionRead], Models::V1::PageTransactionRead)) }
     def get_transactions(request:, timeout_ms: nil, http_headers: nil)
       # get_transactions - Get transactions by customer id
       # Get a list of transactions for a customer by their unique ID. When pagination params are provided, this endpoint returns a paginated response. When omitted, it returns the legacy list response format (deprecated).
+      #
+      # If set, this operation will use `api_key_header` from the global security.
       url, params = @sdk_configuration.get_server_details
       base_url = Utils.template_url(url, params)
       url = Utils.generate_url(
@@ -793,7 +805,7 @@ module KintsugiSDK
           req.headers.merge!(headers)
           req.options.timeout = timeout unless timeout.nil?
           req.params = query_params
-          Utils.configure_request_security(req, security)
+          Utils.configure_request_security(req, security, %i[api_key_header])
           http_headers&.each do |key, value|
             req.headers[key.to_s] = value
           end
@@ -841,7 +853,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Crystalline::Union.new(Crystalline::Array.new(Models::Shared::TransactionRead), Models::Shared::PageTransactionRead))
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Crystalline::Union.new(Crystalline::Array.new(Models::V1::TransactionRead), Models::V1::PageTransactionRead))
 
           return obj
         else
@@ -856,7 +868,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Errors::HTTPValidationError)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::HTTPValidationError)
           raise obj
         else
           raise ::KintsugiSDK::Models::Errors::APIError.new(status_code: http_response.status, body: http_response.env.response_body, raw_response: http_response), 'Unknown content type received'
@@ -872,10 +884,12 @@ module KintsugiSDK
     end
 
 
-    sig { params(request: Models::Ops::CreateTransactionByCustomerRequest, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(Models::Shared::TransactionRead) }
+    sig { params(request: Models::Ops::CreateTransactionByCustomerRequest, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(Models::V1::TransactionRead) }
     def create_transaction(request:, timeout_ms: nil, http_headers: nil)
       # create_transaction - Create transaction by customer id
       # Create a new transaction for a specific customer.
+      #
+      # If set, this operation will use `api_key_header` from the global security.
       url, params = @sdk_configuration.get_server_details
       base_url = Utils.template_url(url, params)
       url = Utils.generate_url(
@@ -925,7 +939,7 @@ module KintsugiSDK
           req.body = body
           req.headers.merge!(headers)
           req.options.timeout = timeout unless timeout.nil?
-          Utils.configure_request_security(req, security)
+          Utils.configure_request_security(req, security, %i[api_key_header])
           http_headers&.each do |key, value|
             req.headers[key.to_s] = value
           end
@@ -973,7 +987,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Shared::TransactionRead)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::TransactionRead)
 
           return obj
         else
@@ -988,7 +1002,7 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Errors::HTTPValidationError)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::V1::HTTPValidationError)
           raise obj
         else
           raise ::KintsugiSDK::Models::Errors::APIError.new(status_code: http_response.status, body: http_response.env.response_body, raw_response: http_response), 'Unknown content type received'

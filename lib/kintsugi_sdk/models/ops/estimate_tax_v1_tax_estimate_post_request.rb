@@ -13,7 +13,7 @@ module KintsugiSDK
         include Crystalline::MetadataFields
 
 
-        field :transaction_estimate_public_request, Models::Shared::TransactionEstimatePublicRequest, { 'request': { 'media_type': 'application/json' } }
+        field :transaction_estimate_public_request, Models::V1::TransactionEstimatePublicRequest, { 'request': { 'media_type': 'application/json' } }
         # **Deprecated:** Use `simulate_active_registration` in the request body instead.
         #
         # @deprecated true: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -21,7 +21,7 @@ module KintsugiSDK
         # The unique identifier for the organization making the request
         field :x_organization_id, Crystalline::Nilable.new(::String), { 'header': { 'field_name': 'x-organization-id', 'style': 'simple', 'explode': false } }
 
-        sig { params(transaction_estimate_public_request: Models::Shared::TransactionEstimatePublicRequest, simulate_nexus_met: T.nilable(T::Boolean), x_organization_id: T.nilable(::String)).void }
+        sig { params(transaction_estimate_public_request: Models::V1::TransactionEstimatePublicRequest, simulate_nexus_met: T.nilable(T::Boolean), x_organization_id: T.nilable(::String)).void }
         def initialize(transaction_estimate_public_request:, simulate_nexus_met: nil, x_organization_id: nil)
           @transaction_estimate_public_request = transaction_estimate_public_request
           @simulate_nexus_met = simulate_nexus_met

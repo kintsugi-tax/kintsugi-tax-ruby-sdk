@@ -26,7 +26,7 @@ module KintsugiSDK
         field :search_query, Crystalline::Nilable.new(::String), { 'query_param': { 'field_name': 'search_query', 'style': 'form', 'explode': true } }
         # Filter transactions by country code
         #         (ISO 3166-1 alpha-2 format, e.g., US).
-        field :country, Crystalline::Nilable.new(Crystalline::Array.new(Crystalline::Union.new(Models::Shared::CountryCodeEnum, ::String))), { 'query_param': { 'field_name': 'country', 'style': 'form', 'explode': true } }
+        field :country, Crystalline::Nilable.new(Crystalline::Array.new(Crystalline::Union.new(Models::V1::CountryCodeEnum, ::String))), { 'query_param': { 'field_name': 'country', 'style': 'form', 'explode': true } }
         # Filter by full state name (e.g., California).
         field :state, Crystalline::Nilable.new(::String), { 'query_param': { 'field_name': 'state', 'style': 'form', 'explode': true } }
         # Filter by address status (e.g., UNVERIFIED, INVALID,
@@ -34,10 +34,10 @@ module KintsugiSDK
         field :address_status_in, Crystalline::Nilable.new(::String), { 'query_param': { 'field_name': 'address_status__in', 'style': 'form', 'explode': true } }
         # Filter by transaction status (e.g., PENDING, COMMITTED,
         #         CANCELLED, ARCHIVED). For refund filtering use the refund_status parameter.
-        field :status, Crystalline::Nilable.new(Models::Shared::TransactionStatusEnum), { 'query_param': { 'field_name': 'status', 'style': 'form', 'explode': true } }
+        field :status, Crystalline::Nilable.new(Models::V1::TransactionStatusEnum), { 'query_param': { 'field_name': 'status', 'style': 'form', 'explode': true } }
         # Filter by refund status (e.g., FULLY_REFUNDED,
         #         PARTIALLY_REFUNDED).
-        field :refund_status, Crystalline::Nilable.new(Models::Shared::TransactionRefundStatus), { 'query_param': { 'field_name': 'refund_status', 'style': 'form', 'explode': true } }
+        field :refund_status, Crystalline::Nilable.new(Models::V1::TransactionRefundStatus), { 'query_param': { 'field_name': 'refund_status', 'style': 'form', 'explode': true } }
         # Retrieve transactions linked to a specific filing ID.
         field :filing_id, Crystalline::Nilable.new(::String), { 'query_param': { 'field_name': 'filing_id', 'style': 'form', 'explode': true } }
         # Sort results based on specified fields.
@@ -61,7 +61,7 @@ module KintsugiSDK
         # Filter transactions by connection ID (comma-separated)
         field :connection_id_in, Crystalline::Nilable.new(::String), { 'query_param': { 'field_name': 'connection_id__in', 'style': 'form', 'explode': true } }
         # Filter by transaction direction (SALE or PURCHASE). When unset, the list includes both directions.
-        field :direction, Crystalline::Nilable.new(Models::Shared::TransactionDirectionEnum), { 'query_param': { 'field_name': 'direction', 'style': 'form', 'explode': true } }
+        field :direction, Crystalline::Nilable.new(Models::V1::TransactionDirectionEnum), { 'query_param': { 'field_name': 'direction', 'style': 'form', 'explode': true } }
         # Optional upper bound for the pagination COUNT query.
         #         When set, the returned `total` is capped at this value and `pages`
         #         is derived from the capped total, making large result sets faster
@@ -73,7 +73,7 @@ module KintsugiSDK
         # Page size
         field :size, Crystalline::Nilable.new(::Integer), { 'query_param': { 'field_name': 'size', 'style': 'form', 'explode': true } }
 
-        sig { params(x_organization_id: T.nilable(::String), state_code: T.nilable(::String), transaction_type: T.nilable(::String), transaction_source: T.nilable(::String), search_query: T.nilable(::String), country: T.nilable(T::Array[T.any(Models::Shared::CountryCodeEnum, ::String)]), state: T.nilable(::String), address_status_in: T.nilable(::String), status: T.nilable(Models::Shared::TransactionStatusEnum), refund_status: T.nilable(Models::Shared::TransactionRefundStatus), filing_id: T.nilable(::String), order_by: T.nilable(::String), date_gte: T.nilable(::String), date_lte: T.nilable(::String), processing_status_in: T.nilable(::String), marketplace: T.nilable(T::Boolean), exempt_in: T.nilable(::String), connection_id_in: T.nilable(::String), direction: T.nilable(Models::Shared::TransactionDirectionEnum), count_limit: T.nilable(::Integer), page: T.nilable(::Integer), size: T.nilable(::Integer)).void }
+        sig { params(x_organization_id: T.nilable(::String), state_code: T.nilable(::String), transaction_type: T.nilable(::String), transaction_source: T.nilable(::String), search_query: T.nilable(::String), country: T.nilable(T::Array[T.any(Models::V1::CountryCodeEnum, ::String)]), state: T.nilable(::String), address_status_in: T.nilable(::String), status: T.nilable(Models::V1::TransactionStatusEnum), refund_status: T.nilable(Models::V1::TransactionRefundStatus), filing_id: T.nilable(::String), order_by: T.nilable(::String), date_gte: T.nilable(::String), date_lte: T.nilable(::String), processing_status_in: T.nilable(::String), marketplace: T.nilable(T::Boolean), exempt_in: T.nilable(::String), connection_id_in: T.nilable(::String), direction: T.nilable(Models::V1::TransactionDirectionEnum), count_limit: T.nilable(::Integer), page: T.nilable(::Integer), size: T.nilable(::Integer)).void }
         def initialize(x_organization_id: nil, state_code: nil, transaction_type: nil, transaction_source: nil, search_query: nil, country: nil, state: nil, address_status_in: nil, status: nil, refund_status: nil, filing_id: nil, order_by: nil, date_gte: nil, date_lte: nil, processing_status_in: nil, marketplace: nil, exempt_in: nil, connection_id_in: nil, direction: nil, count_limit: nil, page: 1, size: 50)
           @x_organization_id = x_organization_id
           @state_code = state_code

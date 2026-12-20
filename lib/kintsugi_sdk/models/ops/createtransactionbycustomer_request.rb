@@ -15,11 +15,11 @@ module KintsugiSDK
 
         field :customer_id, ::String, { 'path_param': { 'field_name': 'customer_id', 'style': 'simple', 'explode': false } }
 
-        field :transaction_create, Models::Shared::TransactionCreate, { 'request': { 'media_type': 'application/json' } }
+        field :transaction_create, Models::V1::TransactionCreate, { 'request': { 'media_type': 'application/json' } }
         # The unique identifier for the organization making the request
         field :x_organization_id, Crystalline::Nilable.new(::String), { 'header': { 'field_name': 'x-organization-id', 'style': 'simple', 'explode': false } }
 
-        sig { params(customer_id: ::String, transaction_create: Models::Shared::TransactionCreate, x_organization_id: T.nilable(::String)).void }
+        sig { params(customer_id: ::String, transaction_create: Models::V1::TransactionCreate, x_organization_id: T.nilable(::String)).void }
         def initialize(customer_id:, transaction_create:, x_organization_id: nil)
           @customer_id = customer_id
           @transaction_create = transaction_create

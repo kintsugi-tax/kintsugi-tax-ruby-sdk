@@ -7,7 +7,7 @@ s = ::KintsugiSDK::OpenApiSDK.new(
   api_key_header: '<YOUR_API_KEY_HERE>'
 )
 
-req = Models::Shared::AddressBase.new(
+req = Models::V1::AddressBase.new(
   phone: '555-123-4567',
   street_1: '1600 Amphitheatre Parkway',
   street_2: 'Building 40',
@@ -15,7 +15,7 @@ req = Models::Shared::AddressBase.new(
   county: 'Santa Clara',
   state: 'CA',
   postal_code: '94043',
-  country: Models::Shared::CountryCodeEnum::US,
+  country: Models::V1::CountryCodeEnum::US,
   full_address: '1600 Amphitheatre Parkway, Mountain View, CA 94043'
 )
 res = s.address_validation.search(request: req)

@@ -13,11 +13,11 @@ module KintsugiSDK
         include Crystalline::MetadataFields
 
 
-        field :customer_create, Models::Shared::CustomerCreate, { 'request': { 'media_type': 'application/json' } }
+        field :customer_create, Models::V1::CustomerCreate, { 'request': { 'media_type': 'application/json' } }
         # The unique identifier for the organization making the request
         field :x_organization_id, Crystalline::Nilable.new(::String), { 'header': { 'field_name': 'x-organization-id', 'style': 'simple', 'explode': false } }
 
-        sig { params(customer_create: Models::Shared::CustomerCreate, x_organization_id: T.nilable(::String)).void }
+        sig { params(customer_create: Models::V1::CustomerCreate, x_organization_id: T.nilable(::String)).void }
         def initialize(customer_create:, x_organization_id: nil)
           @customer_create = customer_create
           @x_organization_id = x_organization_id
