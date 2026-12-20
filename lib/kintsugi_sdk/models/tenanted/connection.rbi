@@ -1,0 +1,115 @@
+# typed: true
+# frozen_string_literal: true
+
+
+class KintsugiSDK::Models::Tenanted::Connection
+  extend ::Crystalline::MetadataFields::ClassMethods
+end
+
+
+class KintsugiSDK::Models::Tenanted::Connection
+  def id(); end
+  def id=(str_); end
+  def organization_id(); end
+  def organization_id=(str_); end
+  def external_id(); end
+  def external_id=(str_); end
+  def source(); end
+  def source=(str_); end
+  def public_connection_status_enum(); end
+  def public_connection_status_enum=(str_); end
+  def created_at(); end
+  def created_at=(str_); end
+  def acumatica_branch_ids(); end
+  def acumatica_branch_ids=(str_); end
+  def platform_entity_id(); end
+  def platform_entity_id=(str_); end
+  def store_name(); end
+  def store_name=(str_); end
+  def url(); end
+  def url=(str_); end
+  def updated_at(); end
+  def updated_at=(str_); end
+  def last_synced(); end
+  def last_synced=(str_); end
+  def min_date(); end
+  def min_date=(str_); end
+  def max_date(); end
+  def max_date=(str_); end
+  def initial_import_complete(); end
+  def initial_import_complete=(str_); end
+  def records_synced(); end
+  def records_synced=(str_); end
+  def tax_calculation_ready(); end
+  def tax_calculation_ready=(str_); end
+  def tax_calculation_enabled(); end
+  def tax_calculation_enabled=(str_); end
+  def tax_calculation_enabled_at(); end
+  def tax_calculation_enabled_at=(str_); end
+  def tax_collection_opted_out_at(); end
+  def tax_collection_opted_out_at=(str_); end
+  def needs_update(); end
+  def needs_update=(str_); end
+  def vertex_enabled(); end
+  def vertex_enabled=(str_); end
+  def default_country_code(); end
+  def default_country_code=(str_); end
+  def marketplace_id(); end
+  def marketplace_id=(str_); end
+  def netsuite_sync_mode(); end
+  def netsuite_sync_mode=(str_); end
+  def netsuite_cash_sale_sync_enabled(); end
+  def netsuite_cash_sale_sync_enabled=(str_); end
+  def netsuite_currency_join_enabled(); end
+  def netsuite_currency_join_enabled=(str_); end
+  def netsuite_account_id(); end
+  def netsuite_account_id=(str_); end
+  def netsuite_subsidiary_id(); end
+  def netsuite_subsidiary_id=(str_); end
+  def is_oneworld_account(); end
+  def is_oneworld_account=(str_); end
+  def microsoft_d365_historical_sync_start_date(); end
+  def microsoft_d365_historical_sync_start_date=(str_); end
+  def airwallex_historical_sync_start_date(); end
+  def airwallex_historical_sync_start_date=(str_); end
+  def woocommerce_historical_sync_start_date(); end
+  def woocommerce_historical_sync_start_date=(str_); end
+  def amazon_historical_sync_start_date(); end
+  def amazon_historical_sync_start_date=(str_); end
+  def xero_historical_sync_start_date(); end
+  def xero_historical_sync_start_date=(str_); end
+  def zuora_vertex_tax_engine_id(); end
+  def zuora_vertex_tax_engine_id=(str_); end
+  def zuora_vertex_tax_company_id(); end
+  def zuora_vertex_tax_company_id=(str_); end
+  def apideck_connection_state(); end
+  def apideck_connection_state=(str_); end
+  def rillet_webhook_token_set(); end
+  def rillet_webhook_token_set=(str_); end
+  def rillet_org_id(); end
+  def rillet_org_id=(str_); end
+  def odoo_hmac_secret_set(); end
+  def odoo_hmac_secret_set=(str_); end
+  def acumatica_hmac_secret_set(); end
+  def acumatica_hmac_secret_set=(str_); end
+  def acumatica_company_selection_required(); end
+  def acumatica_company_selection_required=(str_); end
+  def campfire_webhook_secret_set(); end
+  def campfire_webhook_secret_set=(str_); end
+  def killbill_hmac_secret_set(); end
+  def killbill_hmac_secret_set=(str_); end
+  def ordway_webhook_secret_set(); end
+  def ordway_webhook_secret_set=(str_); end
+  def ordway_webhook_last_received_at(); end
+  def ordway_webhook_last_received_at=(str_); end
+  def bill_com_webhook_configured(); end
+  def bill_com_webhook_configured=(str_); end
+  def plentyone_username(); end
+  def plentyone_username=(str_); end
+  def plentyone_historical_sync_start_date(); end
+  def plentyone_historical_sync_start_date=(str_); end
+  def plentyone_historical_sync_end_date(); end
+  def plentyone_historical_sync_end_date=(str_); end
+  def plentyone_marketplace_orders(); end
+  def plentyone_marketplace_orders=(str_); end
+end

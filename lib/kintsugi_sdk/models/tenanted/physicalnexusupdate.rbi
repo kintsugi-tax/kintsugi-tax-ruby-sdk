@@ -1,0 +1,25 @@
+# typed: true
+# frozen_string_literal: true
+
+
+class KintsugiSDK::Models::Tenanted::PhysicalNexusUpdate
+  extend ::Crystalline::MetadataFields::ClassMethods
+end
+
+
+class KintsugiSDK::Models::Tenanted::PhysicalNexusUpdate
+  def public_physical_nexus_category_enum(); end
+  def public_physical_nexus_category_enum=(str_); end
+  def start_date(); end
+  def start_date=(str_); end
+  def street1(); end
+  def street1=(str_); end
+  def street2(); end
+  def street2=(str_); end
+  def city(); end
+  def city=(str_); end
+  def postal_code(); end
+  def postal_code=(str_); end
+  def end_date(); end
+  def end_date=(str_); end
+end

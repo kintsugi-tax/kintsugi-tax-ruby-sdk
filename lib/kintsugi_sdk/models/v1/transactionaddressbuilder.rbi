@@ -1,0 +1,39 @@
+# typed: true
+# frozen_string_literal: true
+
+
+class KintsugiSDK::Models::V1::TransactionAddressBuilder
+  extend ::Crystalline::MetadataFields::ClassMethods
+end
+
+
+class KintsugiSDK::Models::V1::TransactionAddressBuilder
+  def address_type(); end
+  def address_type=(str_); end
+  def address_status(); end
+  def address_status=(str_); end
+  def phone(); end
+  def phone=(str_); end
+  def street_1(); end
+  def street_1=(str_); end
+  def street_2(); end
+  def street_2=(str_); end
+  def city(); end
+  def city=(str_); end
+  def county(); end
+  def county=(str_); end
+  def state(); end
+  def state=(str_); end
+  def postal_code(); end
+  def postal_code=(str_); end
+  def country(); end
+  def country=(str_); end
+  def full_address(); end
+  def full_address=(str_); end
+  def enriched_fields(); end
+  def enriched_fields=(str_); end
+  def is_unincorporated(); end
+  def is_unincorporated=(str_); end
+  def organization_id(); end
+  def organization_id=(str_); end
+end

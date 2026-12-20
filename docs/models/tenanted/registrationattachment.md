@@ -1,0 +1,14 @@
+# RegistrationAttachment
+
+Metadata for a file stored against a registration.
+
+
+## Fields
+
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  | Example                                                                      |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `id`                                                                         | *::String*                                                                   | :heavy_check_mark:                                                           | Kintsugi's unique identifier for the stored attachment.                      |                                                                              |
+| `file_name`                                                                  | *::String*                                                                   | :heavy_check_mark:                                                           | The uploaded file's name.                                                    | state-portal-confirmation.pdf                                                |
+| `mime_type`                                                                  | *::String*                                                                   | :heavy_check_mark:                                                           | The uploaded file's MIME type, as sent by the client.                        | application/pdf                                                              |
+| `file_size_bytes`                                                            | *::Integer*                                                                  | :heavy_check_mark:                                                           | The uploaded file's size in bytes.                                           | 20480                                                                        |
+| `created_at`                                                                 | [DateTime](https://ruby-doc.org/stdlib-2.6.1/libdoc/date/rdoc/DateTime.html) | :heavy_check_mark:                                                           | When the attachment was stored, as an RFC-3339 UTC timestamp.                | 2026-07-28T12:00:00Z                                                         |

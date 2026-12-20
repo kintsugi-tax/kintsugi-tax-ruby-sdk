@@ -1,0 +1,14 @@
+# AddressSuggestion
+
+One suggested address returned for a partial or ambiguous input.
+
+
+## Fields
+
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    | Example                                                                        |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `city`                                                                         | *T.nilable(::String)*                                                          | :heavy_minus_sign:                                                             | City or locality. An empty string when none was supplied.                      |                                                                                |
+| `county`                                                                       | *T.nilable(::String)*                                                          | :heavy_minus_sign:                                                             | County or district. An empty string when none was supplied.                    |                                                                                |
+| `state`                                                                        | *T.nilable(::String)*                                                          | :heavy_minus_sign:                                                             | State or province of the suggested address.                                    |                                                                                |
+| `postal_code`                                                                  | *T.nilable(::String)*                                                          | :heavy_minus_sign:                                                             | Postal or ZIP code. An empty string when none was supplied.                    |                                                                                |
+| `country_code`                                                                 | *T.nilable(::String)*                                                          | :heavy_minus_sign:                                                             | ISO 3166-1 alpha-2 country code of the suggestion, such as `US`, `CA` or `GB`. | US                                                                             |

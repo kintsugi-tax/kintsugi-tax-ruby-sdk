@@ -15,11 +15,11 @@ module KintsugiSDK
         # Unique identifier of the product to be updated.
         field :product_id, ::String, { 'path_param': { 'field_name': 'product_id', 'style': 'simple', 'explode': false } }
 
-        field :request_body, Crystalline::Union.new(Models::Shared::ProductUpdate, Models::Shared::ProductUpdateV2), { 'request': { 'media_type': 'application/json' } }
+        field :request_body, Crystalline::Union.new(Models::V1::ProductUpdate, Models::V1::ProductUpdateV2), { 'request': { 'media_type': 'application/json' } }
         # The unique identifier for the organization making the request
         field :x_organization_id, Crystalline::Nilable.new(::String), { 'header': { 'field_name': 'x-organization-id', 'style': 'simple', 'explode': false } }
 
-        sig { params(product_id: ::String, request_body: T.any(Models::Shared::ProductUpdate, Models::Shared::ProductUpdateV2), x_organization_id: T.nilable(::String)).void }
+        sig { params(product_id: ::String, request_body: T.any(Models::V1::ProductUpdate, Models::V1::ProductUpdateV2), x_organization_id: T.nilable(::String)).void }
         def initialize(product_id:, request_body:, x_organization_id: nil)
           @product_id = product_id
           @request_body = request_body
