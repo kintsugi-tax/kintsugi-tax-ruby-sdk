@@ -247,7 +247,10 @@ req = Models::Ops::UploadExemptionCertRequest.new(
   exemption_id: '<id>',
   x_organization_id: 'org_12345',
   body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post: Models::Shared::BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost.new(
-    file: File.read("example.file")
+    file: Models::Shared::File.new(
+      file_name: 'example.file',
+      content: File.binread('example.file')
+    )
   )
 )
 res = s.exemptions.upload_certificate(request: req)

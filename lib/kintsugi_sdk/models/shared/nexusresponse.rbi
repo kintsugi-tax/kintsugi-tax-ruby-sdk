@@ -140,4 +140,6 @@ class KintsugiSDK::Models::Shared::NexusResponse
   def ior_eligible_at_registration=(str_); end
   def requires_ior_number_to_register(); end
   def requires_ior_number_to_register=(str_); end
+  def locality(); end
+  def locality=(str_); end
 end
