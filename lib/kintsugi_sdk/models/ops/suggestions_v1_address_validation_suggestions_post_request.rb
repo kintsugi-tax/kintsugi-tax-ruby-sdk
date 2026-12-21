@@ -13,11 +13,11 @@ module KintsugiSDK
         include Crystalline::MetadataFields
 
 
-        field :validation_address, Models::Shared::ValidationAddress, { 'request': { 'media_type': 'application/json' } }
+        field :validation_address, Models::V1::ValidationAddress, { 'request': { 'media_type': 'application/json' } }
         # The unique identifier for the organization making the request
         field :x_organization_id, Crystalline::Nilable.new(::String), { 'header': { 'field_name': 'x-organization-id', 'style': 'simple', 'explode': false } }
 
-        sig { params(validation_address: Models::Shared::ValidationAddress, x_organization_id: T.nilable(::String)).void }
+        sig { params(validation_address: Models::V1::ValidationAddress, x_organization_id: T.nilable(::String)).void }
         def initialize(validation_address:, x_organization_id: nil)
           @validation_address = validation_address
           @x_organization_id = x_organization_id

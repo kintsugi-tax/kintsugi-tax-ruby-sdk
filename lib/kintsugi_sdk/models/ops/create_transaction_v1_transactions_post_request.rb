@@ -13,11 +13,11 @@ module KintsugiSDK
         include Crystalline::MetadataFields
 
 
-        field :transaction_public_request, Models::Shared::TransactionPublicRequest, { 'request': { 'media_type': 'application/json' } }
+        field :transaction_public_request, Models::V1::TransactionPublicRequest, { 'request': { 'media_type': 'application/json' } }
         # The unique identifier for the organization making the request
         field :x_organization_id, Crystalline::Nilable.new(::String), { 'header': { 'field_name': 'x-organization-id', 'style': 'simple', 'explode': false } }
 
-        sig { params(transaction_public_request: Models::Shared::TransactionPublicRequest, x_organization_id: T.nilable(::String)).void }
+        sig { params(transaction_public_request: Models::V1::TransactionPublicRequest, x_organization_id: T.nilable(::String)).void }
         def initialize(transaction_public_request:, x_organization_id: nil)
           @transaction_public_request = transaction_public_request
           @x_organization_id = x_organization_id
