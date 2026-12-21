@@ -6,6 +6,7 @@
 
 * [list](#list) - Get exemptions
 * [create](#create) - Create exemption
+* [list_partial_certificate_types_v1_exemptions_partial_certificate_types_get](#list_partial_certificate_types_v1_exemptions_partial_certificate_types_get) - List partial certificate types
 * [get](#get) - Get exemption by id
 * [get_attachments](#get_attachments) - Get attachments for exemption
 * [upload_certificate](#upload_certificate) - Upload exemption certificate
@@ -57,16 +58,16 @@ end
 
 ### Response
 
-**[T.nilable(Models::Shared::FastapiPaginationDefaultPageExemptionRead2)](../../models/operations/fastapipaginationdefaultpageexemptionread2.md)**
+**[T.nilable(Models::V1::FastapiPaginationDefaultPageExemptionRead2)](../../models/operations/fastapipaginationdefaultpageexemptionread2.md)**
 
 ### Errors
 
-| Error Type                                                           | Status Code                                                          | Content Type                                                         |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Models::Errors::ErrorResponse                                        | 401                                                                  | application/json                                                     |
-| Models::Errors::BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                                  | application/json                                                     |
-| Models::Errors::ErrorResponse                                        | 500                                                                  | application/json                                                     |
-| Errors::APIError                                                     | 4XX, 5XX                                                             | \*/\*                                                                |
+| Error Type                                                       | Status Code                                                      | Content Type                                                     |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Models::V1::ErrorResponse                                        | 401                                                              | application/json                                                 |
+| Models::V1::BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                              | application/json                                                 |
+| Models::V1::ErrorResponse                                        | 500                                                              | application/json                                                 |
+| Errors::APIError                                                 | 4XX, 5XX                                                         | \*/\*                                                            |
 
 ## create
 
@@ -87,10 +88,10 @@ s = ::KintsugiSDK::OpenApiSDK.new(
 
 req = Models::Ops::CreateExemptionV1ExemptionsPostRequest.new(
   x_organization_id: 'org_12345',
-  exemption_create: Models::Shared::ExemptionCreate.new(
-    exemption_type: Models::Shared::ExemptionType::WHOLESALE,
+  exemption_create: Models::V1::ExemptionCreate.new(
+    exemption_type: Models::V1::ExemptionType::WHOLESALE,
     jurisdiction: 'CA',
-    country_code: Models::Shared::CountryCodeEnum::US,
+    country_code: Models::V1::CountryCodeEnum::US,
     start_date: Date.parse('2024-01-01'),
     end_date: Date.parse('2026-01-01'),
     customer_id: 'cust_001',
@@ -98,7 +99,7 @@ req = Models::Ops::CreateExemptionV1ExemptionsPostRequest.new(
     reseller: true,
     fein: '12-3456789',
     sales_tax_id: 'ST-98765',
-    status: Models::Shared::ExemptionStatus::ACTIVE
+    exemption_status: Models::V1::ExemptionStatus::ACTIVE
   )
 )
 res = s.exemptions.create(request: req)
@@ -117,16 +118,60 @@ end
 
 ### Response
 
-**[T.nilable(Models::Shared::BackendSrcExemptionsSerializersExemptionRead)](../../models/operations/backendsrcexemptionsserializersexemptionread.md)**
+**[T.nilable(Models::V1::BackendSrcExemptionsSerializersExemptionRead)](../../models/operations/backendsrcexemptionsserializersexemptionread.md)**
 
 ### Errors
 
-| Error Type                                                           | Status Code                                                          | Content Type                                                         |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Models::Errors::ErrorResponse                                        | 401                                                                  | application/json                                                     |
-| Models::Errors::BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                                  | application/json                                                     |
-| Models::Errors::ErrorResponse                                        | 500                                                                  | application/json                                                     |
-| Errors::APIError                                                     | 4XX, 5XX                                                             | \*/\*                                                                |
+| Error Type                                                       | Status Code                                                      | Content Type                                                     |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Models::V1::ErrorResponse                                        | 401                                                              | application/json                                                 |
+| Models::V1::BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                              | application/json                                                 |
+| Models::V1::ErrorResponse                                        | 500                                                              | application/json                                                 |
+| Errors::APIError                                                 | 4XX, 5XX                                                         | \*/\*                                                            |
+
+## list_partial_certificate_types_v1_exemptions_partial_certificate_types_get
+
+Certificate forms a partial exemption may use. Pass jurisdiction to limit the list to that state.
+
+### Example Usage
+
+<!-- UsageSnippet language="ruby" operationID="list_partial_certificate_types_v1_exemptions_partial_certificate_types_get" method="get" path="/v1/exemptions/partial-certificate-types" -->
+```ruby
+require 'kintsugi_sdk'
+
+Models = ::KintsugiSDK::Models
+s = ::KintsugiSDK::OpenApiSDK.new(
+  api_key_header: '<YOUR_API_KEY_HERE>'
+)
+
+req = Models::Ops::ListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGetRequest.new(
+  jurisdiction: 'CA',
+  x_organization_id: 'org_12345'
+)
+res = s.exemptions.list_partial_certificate_types_v1_exemptions_partial_certificate_types_get(request: req)
+
+unless res.nil?
+  # handle response
+end
+
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                    | Type                                                                                                                                                                                         | Required                                                                                                                                                                                     | Description                                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `request`                                                                                                                                                                                    | [Models::Ops::ListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGetRequest](../../models/operations/listpartialcertificatetypesv1exemptionspartialcertificatetypesgetrequest.md) | :heavy_check_mark:                                                                                                                                                                           | The request object to use for the request.                                                                                                                                                   |
+
+### Response
+
+**[T.nilable(T::Array[Models::V1::PartialCertificateTypeRead])](../../models/operations/.md)**
+
+### Errors
+
+| Error Type                      | Status Code                     | Content Type                    |
+| ------------------------------- | ------------------------------- | ------------------------------- |
+| Models::V1::HTTPValidationError | 422                             | application/json                |
+| Errors::APIError                | 4XX, 5XX                        | \*/\*                           |
 
 ## get
 
@@ -166,16 +211,16 @@ end
 
 ### Response
 
-**[T.nilable(Models::Shared::BackendSrcExemptionsSchemasExemptionExemptionRead)](../../models/operations/backendsrcexemptionsschemasexemptionexemptionread.md)**
+**[T.nilable(Models::V1::BackendSrcExemptionsSchemasExemptionExemptionRead)](../../models/operations/backendsrcexemptionsschemasexemptionexemptionread.md)**
 
 ### Errors
 
-| Error Type                                                           | Status Code                                                          | Content Type                                                         |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Models::Errors::ErrorResponse                                        | 404                                                                  | application/json                                                     |
-| Models::Errors::BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                                  | application/json                                                     |
-| Models::Errors::ErrorResponse                                        | 500                                                                  | application/json                                                     |
-| Errors::APIError                                                     | 4XX, 5XX                                                             | \*/\*                                                                |
+| Error Type                                                       | Status Code                                                      | Content Type                                                     |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Models::V1::ErrorResponse                                        | 404                                                              | application/json                                                 |
+| Models::V1::BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                              | application/json                                                 |
+| Models::V1::ErrorResponse                                        | 500                                                              | application/json                                                 |
+| Errors::APIError                                                 | 4XX, 5XX                                                         | \*/\*                                                            |
 
 ## get_attachments
 
@@ -215,15 +260,15 @@ end
 
 ### Response
 
-**[T.nilable(T::Array[Models::Shared::AttachmentRead])](../../models/operations/.md)**
+**[T.nilable(T::Array[Models::V1::AttachmentRead])](../../models/operations/.md)**
 
 ### Errors
 
-| Error Type                                                           | Status Code                                                          | Content Type                                                         |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Models::Errors::ErrorResponse                                        | 401                                                                  | application/json                                                     |
-| Models::Errors::BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                                  | application/json                                                     |
-| Errors::APIError                                                     | 4XX, 5XX                                                             | \*/\*                                                                |
+| Error Type                                                       | Status Code                                                      | Content Type                                                     |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Models::V1::ErrorResponse                                        | 401                                                              | application/json                                                 |
+| Models::V1::BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                              | application/json                                                 |
+| Errors::APIError                                                 | 4XX, 5XX                                                         | \*/\*                                                            |
 
 ## upload_certificate
 
@@ -246,8 +291,8 @@ s = ::KintsugiSDK::OpenApiSDK.new(
 req = Models::Ops::UploadExemptionCertRequest.new(
   exemption_id: '<id>',
   x_organization_id: 'org_12345',
-  body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post: Models::Shared::BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost.new(
-    file: Models::Shared::File.new(
+  body_upload_exemption_certificate_v1_exemptions_exemption_id_attachments_post: Models::V1::BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost.new(
+    file: Models::V1::File.new(
       file_name: 'example.file',
       content: File.binread('example.file')
     )
@@ -269,13 +314,13 @@ end
 
 ### Response
 
-**[T.nilable(Models::Shared::AttachmentRead)](../../models/operations/attachmentread.md)**
+**[T.nilable(Models::V1::AttachmentRead)](../../models/operations/attachmentread.md)**
 
 ### Errors
 
-| Error Type                                                           | Status Code                                                          | Content Type                                                         |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Models::Errors::ErrorResponse                                        | 401                                                                  | application/json                                                     |
-| Models::Errors::BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                                  | application/json                                                     |
-| Models::Errors::ErrorResponse                                        | 500                                                                  | application/json                                                     |
-| Errors::APIError                                                     | 4XX, 5XX                                                             | \*/\*                                                                |
+| Error Type                                                       | Status Code                                                      | Content Type                                                     |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Models::V1::ErrorResponse                                        | 401                                                              | application/json                                                 |
+| Models::V1::BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                              | application/json                                                 |
+| Models::V1::ErrorResponse                                        | 500                                                              | application/json                                                 |
+| Errors::APIError                                                 | 4XX, 5XX                                                         | \*/\*                                                            |

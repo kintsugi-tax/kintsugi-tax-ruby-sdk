@@ -25,19 +25,19 @@ s = ::KintsugiSDK::OpenApiSDK.new(
 
 req = Models::Ops::EstimateTaxV1TaxEstimatePostRequest.new(
   x_organization_id: 'org_12345',
-  transaction_estimate_public_request: Models::Shared::TransactionEstimatePublicRequest.new(
+  transaction_estimate_public_request: Models::V1::TransactionEstimatePublicRequest.new(
     date: DateTime.iso8601('2025-01-23T13:01:29.949Z'),
     external_id: 'txn_12345',
-    currency: Models::Shared::CurrencyEnum::USD,
+    currency_enum: Models::V1::CurrencyEnum::USD,
     transaction_items: [
-      Models::Shared::TransactionItemEstimateBase.new(
+      Models::V1::TransactionItemEstimateBase.new(
         external_id: 'item_A',
         date: DateTime.iso8601('2024-10-28T10:00:00Z'),
         external_product_id: 'prod_abc',
         quantity: 2.0,
         amount: 100.0
       ),
-      Models::Shared::TransactionItemEstimateBase.new(
+      Models::V1::TransactionItemEstimateBase.new(
         external_id: 'item_B',
         date: DateTime.iso8601('2024-10-28T10:00:00Z'),
         external_product_id: 'prod_xyz',
@@ -46,8 +46,8 @@ req = Models::Ops::EstimateTaxV1TaxEstimatePostRequest.new(
       ),
     ],
     addresses: [
-      Models::Shared::Addresses.new(
-        type: Models::Shared::Type::SHIP_TO,
+      Models::V1::Addresses.new(
+        type: Models::V1::Type::SHIP_TO,
         street_1: '789 Pine St',
         city: 'Austin',
         state: 'TX',
@@ -73,13 +73,13 @@ end
 
 ### Response
 
-**[T.nilable(Models::Shared::TransactionEstimateResponse)](../../models/operations/transactionestimateresponse.md)**
+**[T.nilable(Models::V1::TransactionEstimateResponse)](../../models/operations/transactionestimateresponse.md)**
 
 ### Errors
 
-| Error Type                                                              | Status Code                                                             | Content Type                                                            |
-| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Models::Errors::ErrorResponse                                           | 400, 401                                                                | application/json                                                        |
-| Models::Errors::BackendSrcTaxEstimationResponsesValidationErrorResponse | 422                                                                     | application/json                                                        |
-| Models::Errors::ErrorResponse                                           | 500, 503                                                                | application/json                                                        |
-| Errors::APIError                                                        | 4XX, 5XX                                                                | \*/\*                                                                   |
+| Error Type                                                          | Status Code                                                         | Content Type                                                        |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Models::V1::ErrorResponse                                           | 400, 401                                                            | application/json                                                    |
+| Models::V1::BackendSrcTaxEstimationResponsesValidationErrorResponse | 422                                                                 | application/json                                                    |
+| Models::V1::ErrorResponse                                           | 500, 503                                                            | application/json                                                    |
+| Errors::APIError                                                    | 4XX, 5XX                                                            | \*/\*                                                               |

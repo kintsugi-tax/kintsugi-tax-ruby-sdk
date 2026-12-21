@@ -57,16 +57,16 @@ end
 
 ### Response
 
-**[T.nilable(Models::Shared::PageCustomerRead)](../../models/operations/pagecustomerread.md)**
+**[T.nilable(Models::V1::PageCustomerRead)](../../models/operations/pagecustomerread.md)**
 
 ### Errors
 
-| Error Type                                                          | Status Code                                                         | Content Type                                                        |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Models::Errors::ErrorResponse                                       | 401, 404                                                            | application/json                                                    |
-| Models::Errors::BackendSrcCustomersResponsesValidationErrorResponse | 422                                                                 | application/json                                                    |
-| Models::Errors::ErrorResponse                                       | 500                                                                 | application/json                                                    |
-| Errors::APIError                                                    | 4XX, 5XX                                                            | \*/\*                                                               |
+| Error Type                                                      | Status Code                                                     | Content Type                                                    |
+| --------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- |
+| Models::V1::ErrorResponse                                       | 401, 404                                                        | application/json                                                |
+| Models::V1::BackendSrcCustomersResponsesValidationErrorResponse | 422                                                             | application/json                                                |
+| Models::V1::ErrorResponse                                       | 500                                                             | application/json                                                |
+| Errors::APIError                                                | 4XX, 5XX                                                        | \*/\*                                                           |
 
 ## create
 
@@ -86,7 +86,7 @@ s = ::KintsugiSDK::OpenApiSDK.new(
 
 req = Models::Ops::CreateCustomerV1CustomersPostRequest.new(
   x_organization_id: 'org_12345',
-  customer_create: Models::Shared::CustomerCreate.new(
+  customer_create: Models::V1::CustomerCreate.new(
     phone: '987-654-3210',
     street_1: '456 Elm St',
     street_2: 'Suite 202',
@@ -94,13 +94,13 @@ req = Models::Ops::CreateCustomerV1CustomersPostRequest.new(
     county: 'Wayne',
     state: 'NY',
     postal_code: '10001',
-    country: Models::Shared::CountryCodeEnum::US,
+    country: Models::V1::CountryCodeEnum::US,
     name: 'Jane Smith',
     external_id: 'cust_002',
-    status: Models::Shared::StatusEnum::ARCHIVED,
+    status_enum: Models::V1::StatusEnum::ARCHIVED,
     email: 'jane.smith@example.com',
-    source: Models::Shared::SourceEnum::SHOPIFY,
-    address_status: Models::Shared::AddressStatus::PARTIALLY_VERIFIED
+    source: Models::V1::SourceEnum::SHOPIFY,
+    address_status: Models::V1::AddressStatus::PARTIALLY_VERIFIED
   )
 )
 res = s.customers.create(request: req)
@@ -119,16 +119,16 @@ end
 
 ### Response
 
-**[T.nilable(Models::Shared::CustomerRead)](../../models/operations/customerread.md)**
+**[T.nilable(Models::V1::CustomerRead)](../../models/operations/customerread.md)**
 
 ### Errors
 
-| Error Type                                                          | Status Code                                                         | Content Type                                                        |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Models::Errors::ErrorResponse                                       | 401, 404                                                            | application/json                                                    |
-| Models::Errors::BackendSrcCustomersResponsesValidationErrorResponse | 422                                                                 | application/json                                                    |
-| Models::Errors::ErrorResponse                                       | 500                                                                 | application/json                                                    |
-| Errors::APIError                                                    | 4XX, 5XX                                                            | \*/\*                                                               |
+| Error Type                                                      | Status Code                                                     | Content Type                                                    |
+| --------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- |
+| Models::V1::ErrorResponse                                       | 401, 404                                                        | application/json                                                |
+| Models::V1::BackendSrcCustomersResponsesValidationErrorResponse | 422                                                             | application/json                                                |
+| Models::V1::ErrorResponse                                       | 500                                                             | application/json                                                |
+| Errors::APIError                                                | 4XX, 5XX                                                        | \*/\*                                                           |
 
 ## get_by_external_id
 
@@ -167,14 +167,14 @@ end
 
 ### Response
 
-**[T.nilable(Models::Shared::CustomerRead)](../../models/operations/customerread.md)**
+**[T.nilable(Models::V1::CustomerRead)](../../models/operations/customerread.md)**
 
 ### Errors
 
-| Error Type                          | Status Code                         | Content Type                        |
-| ----------------------------------- | ----------------------------------- | ----------------------------------- |
-| Models::Errors::HTTPValidationError | 422                                 | application/json                    |
-| Errors::APIError                    | 4XX, 5XX                            | \*/\*                               |
+| Error Type                      | Status Code                     | Content Type                    |
+| ------------------------------- | ------------------------------- | ------------------------------- |
+| Models::V1::HTTPValidationError | 422                             | application/json                |
+| Errors::APIError                | 4XX, 5XX                        | \*/\*                           |
 
 ## get
 
@@ -213,14 +213,14 @@ end
 
 ### Response
 
-**[T.nilable(Models::Shared::CustomerRead)](../../models/operations/customerread.md)**
+**[T.nilable(Models::V1::CustomerRead)](../../models/operations/customerread.md)**
 
 ### Errors
 
-| Error Type                          | Status Code                         | Content Type                        |
-| ----------------------------------- | ----------------------------------- | ----------------------------------- |
-| Models::Errors::HTTPValidationError | 422                                 | application/json                    |
-| Errors::APIError                    | 4XX, 5XX                            | \*/\*                               |
+| Error Type                      | Status Code                     | Content Type                    |
+| ------------------------------- | ------------------------------- | ------------------------------- |
+| Models::V1::HTTPValidationError | 422                             | application/json                |
+| Errors::APIError                | 4XX, 5XX                        | \*/\*                           |
 
 ## update
 
@@ -242,7 +242,7 @@ s = ::KintsugiSDK::OpenApiSDK.new(
 req = Models::Ops::UpdateCustomerV1CustomersCustomerIdPutRequest.new(
   customer_id: '<id>',
   x_organization_id: 'org_12345',
-  customer_update: Models::Shared::CustomerUpdate.new(
+  customer_update: Models::V1::CustomerUpdate.new(
     phone: '987-654-3210',
     street_1: '456 Elm St',
     street_2: 'Suite 202',
@@ -250,13 +250,13 @@ req = Models::Ops::UpdateCustomerV1CustomersCustomerIdPutRequest.new(
     county: 'Wayne',
     state: 'NY',
     postal_code: '10001',
-    country: Models::Shared::CountryCodeEnum::US,
+    country: Models::V1::CountryCodeEnum::US,
     full_address: '456 Elm St, Suite 202, Metropolis, NY 10001, US',
     name: 'Jane Smith',
-    status: Models::Shared::StatusEnum::ACTIVE,
+    status: Models::V1::StatusEnum::ACTIVE,
     email: 'john.doe@example.com',
-    source: Models::Shared::SourceEnum::SHOPIFY,
-    address_status: Models::Shared::AddressStatus::VERIFIED,
+    source: Models::V1::SourceEnum::SHOPIFY,
+    address_status: Models::V1::AddressStatus::VERIFIED,
     external_id: 'cust_002'
   )
 )
@@ -276,16 +276,16 @@ end
 
 ### Response
 
-**[T.nilable(Models::Shared::CustomerRead)](../../models/operations/customerread.md)**
+**[T.nilable(Models::V1::CustomerRead)](../../models/operations/customerread.md)**
 
 ### Errors
 
-| Error Type                                                          | Status Code                                                         | Content Type                                                        |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Models::Errors::ErrorResponse                                       | 401, 404                                                            | application/json                                                    |
-| Models::Errors::BackendSrcCustomersResponsesValidationErrorResponse | 422                                                                 | application/json                                                    |
-| Models::Errors::ErrorResponse                                       | 500                                                                 | application/json                                                    |
-| Errors::APIError                                                    | 4XX, 5XX                                                            | \*/\*                                                               |
+| Error Type                                                      | Status Code                                                     | Content Type                                                    |
+| --------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- |
+| Models::V1::ErrorResponse                                       | 401, 404                                                        | application/json                                                |
+| Models::V1::BackendSrcCustomersResponsesValidationErrorResponse | 422                                                             | application/json                                                |
+| Models::V1::ErrorResponse                                       | 500                                                             | application/json                                                |
+| Errors::APIError                                                | 4XX, 5XX                                                        | \*/\*                                                           |
 
 ## get_transactions
 
@@ -322,14 +322,14 @@ end
 
 ### Response
 
-**[T.nilable(T.any(T::Array[Models::Shared::TransactionRead], Models::Shared::PageTransactionRead))](../../models/operations/gettransactionsbycustomerresponsegettransactionsbycustomeridv1customerscu_5ea9d8.md)**
+**[T.nilable(T.any(T::Array[Models::V1::TransactionRead], Models::V1::PageTransactionRead))](../../models/operations/gettransactionsbycustomerresponsegettransactionsbycustomeridv1customerscu_5ea9d8.md)**
 
 ### Errors
 
-| Error Type                          | Status Code                         | Content Type                        |
-| ----------------------------------- | ----------------------------------- | ----------------------------------- |
-| Models::Errors::HTTPValidationError | 422                                 | application/json                    |
-| Errors::APIError                    | 4XX, 5XX                            | \*/\*                               |
+| Error Type                      | Status Code                     | Content Type                    |
+| ------------------------------- | ------------------------------- | ------------------------------- |
+| Models::V1::HTTPValidationError | 422                             | application/json                |
+| Errors::APIError                | 4XX, 5XX                        | \*/\*                           |
 
 ## create_transaction
 
@@ -349,13 +349,13 @@ s = ::KintsugiSDK::OpenApiSDK.new(
 req = Models::Ops::CreateTransactionByCustomerRequest.new(
   customer_id: '<id>',
   x_organization_id: 'org_12345',
-  transaction_create: Models::Shared::TransactionCreate.new(
+  transaction_create: Models::V1::TransactionCreate.new(
     organization_id: '<id>',
     external_id: '<id>',
     date: DateTime.iso8601('2025-04-30T23:54:13.835Z'),
     addresses: [],
     transaction_items: [
-      Models::Shared::TransactionItemCreateUpdate.new(
+      Models::V1::TransactionItemCreateUpdate.new(
         organization_id: '<id>',
         date: DateTime.iso8601('2023-12-30T23:49:45.106Z'),
         external_product_id: '<id>',
@@ -386,11 +386,11 @@ end
 
 ### Response
 
-**[T.nilable(Models::Shared::TransactionRead)](../../models/operations/transactionread.md)**
+**[T.nilable(Models::V1::TransactionRead)](../../models/operations/transactionread.md)**
 
 ### Errors
 
-| Error Type                          | Status Code                         | Content Type                        |
-| ----------------------------------- | ----------------------------------- | ----------------------------------- |
-| Models::Errors::HTTPValidationError | 422                                 | application/json                    |
-| Errors::APIError                    | 4XX, 5XX                            | \*/\*                               |
+| Error Type                      | Status Code                     | Content Type                    |
+| ------------------------------- | ------------------------------- | ------------------------------- |
+| Models::V1::HTTPValidationError | 422                             | application/json                |
+| Errors::APIError                | 4XX, 5XX                        | \*/\*                           |

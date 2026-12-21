@@ -25,7 +25,7 @@ s = ::KintsugiSDK::OpenApiSDK.new(
   api_key_header: '<YOUR_API_KEY_HERE>'
 )
 
-req = Models::Shared::AddressBase.new(
+req = Models::V1::AddressBase.new(
   phone: '555-123-4567',
   street_1: '1600 Amphitheatre Parkway',
   street_2: 'Building 40',
@@ -33,7 +33,7 @@ req = Models::Shared::AddressBase.new(
   county: 'Santa Clara',
   state: 'CA',
   postal_code: '94043',
-  country: Models::Shared::CountryCodeEnum::US,
+  country: Models::V1::CountryCodeEnum::US,
   full_address: '1600 Amphitheatre Parkway, Mountain View, CA 94043'
 )
 res = s.address_validation.search(request: req)
@@ -46,22 +46,22 @@ end
 
 ### Parameters
 
-| Parameter                                                         | Type                                                              | Required                                                          | Description                                                       |
-| ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `request`                                                         | [Models::Shared::AddressBase](../../models/shared/addressbase.md) | :heavy_check_mark:                                                | The request object to use for the request.                        |
+| Parameter                                                     | Type                                                          | Required                                                      | Description                                                   |
+| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
+| `request`                                                     | [Models::V1::AddressBase](../../models/shared/addressbase.md) | :heavy_check_mark:                                            | The request object to use for the request.                    |
 
 ### Response
 
-**[T.nilable(T::Array[Models::Shared::AddressSearchResponse])](../../models/operations/.md)**
+**[T.nilable(T::Array[Models::V1::AddressSearchResponse])](../../models/operations/.md)**
 
 ### Errors
 
-| Error Type                                                                  | Status Code                                                                 | Content Type                                                                |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Models::Errors::ErrorResponse                                               | 401                                                                         | application/json                                                            |
-| Models::Errors::BackendSrcAddressValidationResponsesValidationErrorResponse | 422                                                                         | application/json                                                            |
-| Models::Errors::ErrorResponse                                               | 500                                                                         | application/json                                                            |
-| Errors::APIError                                                            | 4XX, 5XX                                                                    | \*/\*                                                                       |
+| Error Type                                                              | Status Code                                                             | Content Type                                                            |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Models::V1::ErrorResponse                                               | 401                                                                     | application/json                                                        |
+| Models::V1::BackendSrcAddressValidationResponsesValidationErrorResponse | 422                                                                     | application/json                                                        |
+| Models::V1::ErrorResponse                                               | 500                                                                     | application/json                                                        |
+| Errors::APIError                                                        | 4XX, 5XX                                                                | \*/\*                                                                   |
 
 ## suggestions
 
@@ -84,7 +84,7 @@ s = ::KintsugiSDK::OpenApiSDK.new(
 
 req = Models::Ops::SuggestionsV1AddressValidationSuggestionsPostRequest.new(
   x_organization_id: 'org_12345',
-  validation_address: Models::Shared::ValidationAddress.new(
+  validation_address: Models::V1::ValidationAddress.new(
     line1: '1600 Amphitheatre Parkway',
     line2: '',
     line3: '',
@@ -116,9 +116,9 @@ end
 
 ### Errors
 
-| Error Type                                                                  | Status Code                                                                 | Content Type                                                                |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Models::Errors::ErrorResponse                                               | 401                                                                         | application/json                                                            |
-| Models::Errors::BackendSrcAddressValidationResponsesValidationErrorResponse | 422                                                                         | application/json                                                            |
-| Models::Errors::ErrorResponse                                               | 500                                                                         | application/json                                                            |
-| Errors::APIError                                                            | 4XX, 5XX                                                                    | \*/\*                                                                       |
+| Error Type                                                              | Status Code                                                             | Content Type                                                            |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Models::V1::ErrorResponse                                               | 401                                                                     | application/json                                                        |
+| Models::V1::BackendSrcAddressValidationResponsesValidationErrorResponse | 422                                                                     | application/json                                                        |
+| Models::V1::ErrorResponse                                               | 500                                                                     | application/json                                                        |
+| Errors::APIError                                                        | 4XX, 5XX                                                                | \*/\*                                                                   |

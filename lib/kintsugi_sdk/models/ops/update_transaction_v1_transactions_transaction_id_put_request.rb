@@ -15,11 +15,11 @@ module KintsugiSDK
 
         field :transaction_id, ::String, { 'path_param': { 'field_name': 'transaction_id', 'style': 'simple', 'explode': false } }
 
-        field :transaction_update, Models::Shared::TransactionUpdate, { 'request': { 'media_type': 'application/json' } }
+        field :transaction_update, Models::V1::TransactionUpdate, { 'request': { 'media_type': 'application/json' } }
         # The unique identifier for the organization making the request
         field :x_organization_id, Crystalline::Nilable.new(::String), { 'header': { 'field_name': 'x-organization-id', 'style': 'simple', 'explode': false } }
 
-        sig { params(transaction_id: ::String, transaction_update: Models::Shared::TransactionUpdate, x_organization_id: T.nilable(::String)).void }
+        sig { params(transaction_id: ::String, transaction_update: Models::V1::TransactionUpdate, x_organization_id: T.nilable(::String)).void }
         def initialize(transaction_id:, transaction_update:, x_organization_id: nil)
           @transaction_id = transaction_id
           @transaction_update = transaction_update

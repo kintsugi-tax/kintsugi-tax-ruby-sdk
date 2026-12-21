@@ -1,0 +1,12 @@
+# ImportValidationErrorRow
+
+One CSV row that failed validation, with its raw values and why.
+
+
+## Fields
+
+| Field                                                                                                   | Type                                                                                                    | Required                                                                                                | Description                                                                                             |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `row_number`                                                                                            | *::Integer*                                                                                             | :heavy_check_mark:                                                                                      | 0-based row number in the uploaded file, excluding the header.                                          |
+| `row`                                                                                                   | T::Hash[Symbol, *::String*]                                                                             | :heavy_check_mark:                                                                                      | Raw, untransformed column values from the row, keyed by CSV header.                                     |
+| `errors`                                                                                                | T::Array<[Models::Tenanted::ImportRowValidationError](../../models/shared/importrowvalidationerror.md)> | :heavy_check_mark:                                                                                      | Field-level validation failures for this row.                                                           |

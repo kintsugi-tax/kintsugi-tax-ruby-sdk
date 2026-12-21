@@ -19,7 +19,7 @@ module KintsugiSDK
         # Filter exemptions by their status
         field :status_in, Crystalline::Nilable.new(::String), { 'query_param': { 'field_name': 'status__in', 'style': 'form', 'explode': true } }
         # Country code in ISO 3166-1 alpha-2 format
-        field :country_code, Crystalline::Nilable.new(Crystalline::Array.new(Crystalline::Union.new(Models::Shared::CountryCodeEnum, ::String))), { 'query_param': { 'field_name': 'country_code', 'style': 'form', 'explode': true } }
+        field :country_code, Crystalline::Nilable.new(Crystalline::Array.new(Crystalline::Union.new(Models::V1::CountryCodeEnum, ::String))), { 'query_param': { 'field_name': 'country_code', 'style': 'form', 'explode': true } }
         # Jurisdiction identifier
         field :jurisdiction, Crystalline::Nilable.new(::String), { 'query_param': { 'field_name': 'jurisdiction', 'style': 'form', 'explode': true } }
         # Include exemptions whose validity start date is on or after this date (YYYY-MM-DD)
@@ -39,7 +39,7 @@ module KintsugiSDK
         # Page size
         field :size, Crystalline::Nilable.new(::Integer), { 'query_param': { 'field_name': 'size', 'style': 'form', 'explode': true } }
 
-        sig { params(x_organization_id: T.nilable(::String), search_query: T.nilable(::String), status_in: T.nilable(::String), country_code: T.nilable(T::Array[T.any(Models::Shared::CountryCodeEnum, ::String)]), jurisdiction: T.nilable(::String), start_date: T.nilable(::Date), end_date: T.nilable(::Date), customer_id: T.nilable(::String), transaction_id: T.nilable(::String), connection_id_in: T.nilable(::String), order_by: T.nilable(::String), page: T.nilable(::Integer), size: T.nilable(::Integer)).void }
+        sig { params(x_organization_id: T.nilable(::String), search_query: T.nilable(::String), status_in: T.nilable(::String), country_code: T.nilable(T::Array[T.any(Models::V1::CountryCodeEnum, ::String)]), jurisdiction: T.nilable(::String), start_date: T.nilable(::Date), end_date: T.nilable(::Date), customer_id: T.nilable(::String), transaction_id: T.nilable(::String), connection_id_in: T.nilable(::String), order_by: T.nilable(::String), page: T.nilable(::Integer), size: T.nilable(::Integer)).void }
         def initialize(x_organization_id: nil, search_query: nil, status_in: nil, country_code: nil, jurisdiction: nil, start_date: nil, end_date: nil, customer_id: nil, transaction_id: nil, connection_id_in: nil, order_by: nil, page: 1, size: 50)
           @x_organization_id = x_organization_id
           @search_query = search_query
