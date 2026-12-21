@@ -1,0 +1,9 @@
+# ProductCategoryRead
+
+
+## Fields
+
+| Field                                                                                 | Type                                                                                  | Required                                                                              | Description                                                                           | Example                                                                               |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `name`                                                                                | *::String*                                                                            | :heavy_check_mark:                                                                    | Tax category display label (e.g. 'Physical', 'Services', 'Digital', 'Misc').          | Digital                                                                               |
+| `subcategories`                                                                       | T::Array<[Models::V1::ProductSubCategory](../../models/shared/productsubcategory.md)> | :heavy_check_mark:                                                                    | List of subcategories associated with the product category                            |                                                                                       |

@@ -1,0 +1,13 @@
+# GetPhysicalNexusV1NexusPhysicalNexusGetRequest
+
+
+## Fields
+
+| Field                                                         | Type                                                          | Required                                                      | Description                                                   | Example                                                       |
+| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
+| `page`                                                        | *T.nilable(::Integer)*                                        | :heavy_minus_sign:                                            | Page number                                                   |                                                               |
+| `size`                                                        | *T.nilable(::Integer)*                                        | :heavy_minus_sign:                                            | Page size                                                     |                                                               |
+| `country_code`                                                | *T.nilable(::String)*                                         | :heavy_minus_sign:                                            | N/A                                                           |                                                               |
+| `state_code`                                                  | *T.nilable(::String)*                                         | :heavy_minus_sign:                                            | N/A                                                           |                                                               |
+| `order_by`                                                    | *T.nilable(::String)*                                         | :heavy_minus_sign:                                            | N/A                                                           |                                                               |
+| `x_organization_id`                                           | *T.nilable(::String)*                                         | :heavy_check_mark:                                            | The unique identifier for the organization making the request | org_12345                                                     |

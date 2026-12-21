@@ -13,10 +13,10 @@ module KintsugiSDK
         include Crystalline::MetadataFields
 
 
-        field :api_key_header, ::String, { 'security': { 'scheme': true, 'type': 'apiKey', 'sub_type': 'header', 'field_name': 'X-API-KEY' } }
+        field :api_key_header, Crystalline::Nilable.new(::String), { 'security': { 'scheme': true, 'type': 'apiKey', 'sub_type': 'header', 'field_name': 'X-API-KEY' } }
 
-        sig { params(api_key_header: ::String).void }
-        def initialize(api_key_header:)
+        sig { params(api_key_header: T.nilable(::String)).void }
+        def initialize(api_key_header: nil)
           @api_key_header = api_key_header
         end
 

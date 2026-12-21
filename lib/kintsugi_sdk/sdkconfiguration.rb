@@ -87,10 +87,10 @@ module KintsugiSDK
         @security_source = -> { Models::Shared::Security.new(api_key_header: api_key_header) }
       end
       @language = 'ruby'
-      @openapi_doc_version = '1.0.0'
-      @sdk_version = '5.7.2'
+      @openapi_doc_version = '2026-12-12'
+      @sdk_version = '6.0.0'
       @gen_version = '2.973.8'
-      @user_agent = 'speakeasy-sdk/ruby 5.7.2 2.973.8 1.0.0 kintsugi_sdk'
+      @user_agent = 'speakeasy-sdk/ruby 6.0.0 2.973.8 2026-12-12 kintsugi_sdk'
     end
 
     sig { returns([::String, T::Hash[::Symbol, ::String]]) }

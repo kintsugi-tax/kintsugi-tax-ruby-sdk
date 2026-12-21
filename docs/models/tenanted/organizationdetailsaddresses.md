@@ -1,0 +1,12 @@
+# OrganizationDetailsAddresses
+
+Company, business, and mailing addresses.
+
+
+## Fields
+
+| Field                                                                                                           | Type                                                                                                            | Required                                                                                                        | Description                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `organization_details_company_address`                                                                          | [Models::Tenanted::OrganizationDetailsCompanyAddress](../../models/shared/organizationdetailscompanyaddress.md) | :heavy_check_mark:                                                                                              | Legal / company address, including unincorporated-city flag.                                                    |
+| `organization_details_address`                                                                                  | [Models::Tenanted::OrganizationDetailsAddress](../../models/shared/organizationdetailsaddress.md)               | :heavy_check_mark:                                                                                              | A postal address on the organization details.                                                                   |
+| `organization_details_address1`                                                                                 | [Models::Tenanted::OrganizationDetailsAddress](../../models/shared/organizationdetailsaddress.md)               | :heavy_check_mark:                                                                                              | A postal address on the organization details.                                                                   |

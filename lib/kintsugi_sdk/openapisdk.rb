@@ -16,7 +16,7 @@ module KintsugiSDK
   class OpenApiSDK
     extend T::Sig
 
-    attr_accessor :address_validation, :customers, :exemptions, :nexus, :products, :tax_estimation, :transactions
+    attr_accessor :address_validation, :customers, :customer_tax_registration, :exemptions, :filings, :nexus, :products, :registrations, :tax_estimation, :transactions, :tenanted
 
     # Instantiates the SDK, configuring it with the provided parameters.
     #
@@ -80,11 +80,15 @@ module KintsugiSDK
     def init_sdks
       @address_validation = AddressValidation.new(@sdk_configuration)
       @customers = Customers.new(@sdk_configuration)
+      @customer_tax_registration = CustomerTaxRegistration.new(@sdk_configuration)
       @exemptions = Exemptions.new(@sdk_configuration)
+      @filings = Filings.new(@sdk_configuration)
       @nexus = Nexus.new(@sdk_configuration)
       @products = Products.new(@sdk_configuration)
+      @registrations = Registrations.new(@sdk_configuration)
       @tax_estimation = TaxEstimation.new(@sdk_configuration)
       @transactions = Transactions.new(@sdk_configuration)
+      @tenanted = Tenanted.new(@sdk_configuration)
     end
 
     sig { params(base_url: ::String, url_variables: T.nilable(T::Hash[::Symbol, T.any(::String, T::Enum)])).returns(::String) }
