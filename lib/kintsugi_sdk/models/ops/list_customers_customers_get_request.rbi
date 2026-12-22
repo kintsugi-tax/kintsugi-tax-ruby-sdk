@@ -22,6 +22,8 @@ class KintsugiSDK::Models::Ops::ListCustomersCustomersGetRequest
   def source=(str_); end
   def connection_id_query_parameter(); end
   def connection_id_query_parameter=(str_); end
+  def tax_id_validation_status(); end
+  def tax_id_validation_status=(str_); end
   def limit(); end
   def limit=(str_); end
   def cursor(); end

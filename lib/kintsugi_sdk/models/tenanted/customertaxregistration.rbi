@@ -18,4 +18,6 @@ class KintsugiSDK::Models::Tenanted::CustomerTaxRegistration
   def tax_id=(str_); end
   def is_valid(); end
   def is_valid=(str_); end
+  def validation_status(); end
+  def validation_status=(str_); end
 end

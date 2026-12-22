@@ -26,6 +26,8 @@ module KintsugiSDK
         field :source, Crystalline::Nilable.new(::String), { 'query_param': { 'field_name': 'source', 'style': 'form', 'explode': true } }
         # Comma-separated connection ids; matches any of them. This filters rows by connection. To restrict which organization is read, send the `Connection-Id` header instead.
         field :connection_id_query_parameter, Crystalline::Nilable.new(::String), { 'query_param': { 'field_name': 'connectionId', 'style': 'form', 'explode': true } }
+        # Comma-separated tax id validation statuses (`processing`, `valid`, `invalid`, `unverified`, `unable_to_check`). Returns customers with a tax registration in any of them.
+        field :tax_id_validation_status, Crystalline::Nilable.new(::String), { 'query_param': { 'field_name': 'taxIdValidationStatus', 'style': 'form', 'explode': true } }
         # Maximum number of items to return.
         field :limit, Crystalline::Nilable.new(::Integer), { 'query_param': { 'field_name': 'limit', 'style': 'form', 'explode': true } }
         # Opaque cursor from a prior response's nextCursor or previousCursor. Omit for the first page.
@@ -41,8 +43,8 @@ module KintsugiSDK
         # Optional source to disambiguate an Entity-Id.
         field :entity_source, Crystalline::Nilable.new(::String), { 'header': { 'field_name': 'Entity-Source', 'style': 'simple', 'explode': false } }
 
-        sig { params(sort: T.nilable(Models::Tenanted::PublicCustomerSortEnum), order: T.nilable(Models::Tenanted::PublicCustomerSortOrder), search: T.nilable(::String), country: T.nilable(::String), state: T.nilable(::String), source: T.nilable(::String), connection_id_query_parameter: T.nilable(::String), limit: T.nilable(::Integer), cursor: T.nilable(::String), api_version: T.nilable(::Date), organization_id: T.nilable(::String), connection_id: T.nilable(::String), entity_id: T.nilable(::String), entity_source: T.nilable(::String)).void }
-        def initialize(sort: nil, order: nil, search: nil, country: nil, state: nil, source: nil, connection_id_query_parameter: nil, limit: 50, cursor: nil, api_version: ::Date.parse('2026-12-12'), organization_id: nil, connection_id: nil, entity_id: nil, entity_source: nil)
+        sig { params(sort: T.nilable(Models::Tenanted::PublicCustomerSortEnum), order: T.nilable(Models::Tenanted::PublicCustomerSortOrder), search: T.nilable(::String), country: T.nilable(::String), state: T.nilable(::String), source: T.nilable(::String), connection_id_query_parameter: T.nilable(::String), tax_id_validation_status: T.nilable(::String), limit: T.nilable(::Integer), cursor: T.nilable(::String), api_version: T.nilable(::Date), organization_id: T.nilable(::String), connection_id: T.nilable(::String), entity_id: T.nilable(::String), entity_source: T.nilable(::String)).void }
+        def initialize(sort: nil, order: nil, search: nil, country: nil, state: nil, source: nil, connection_id_query_parameter: nil, tax_id_validation_status: nil, limit: 50, cursor: nil, api_version: ::Date.parse('2026-07-21'), organization_id: nil, connection_id: nil, entity_id: nil, entity_source: nil)
           @sort = sort
           @order = order
           @search = search
@@ -50,6 +52,7 @@ module KintsugiSDK
           @state = state
           @source = source
           @connection_id_query_parameter = connection_id_query_parameter
+          @tax_id_validation_status = tax_id_validation_status
           @limit = limit
           @cursor = cursor
           @api_version = api_version
@@ -69,6 +72,7 @@ module KintsugiSDK
           return false unless @state == other.state
           return false unless @source == other.source
           return false unless @connection_id_query_parameter == other.connection_id_query_parameter
+          return false unless @tax_id_validation_status == other.tax_id_validation_status
           return false unless @limit == other.limit
           return false unless @cursor == other.cursor
           return false unless @api_version == other.api_version

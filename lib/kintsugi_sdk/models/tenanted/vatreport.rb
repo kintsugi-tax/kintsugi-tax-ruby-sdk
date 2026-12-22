@@ -16,7 +16,7 @@ module KintsugiSDK
         field :filing_id, ::String, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('filingId'), required: true } }
         # Id of the organization that owns it.
         field :organization_id, ::String, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('organizationId'), required: true } }
-        # ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`.
+        # ISO 3166-1 alpha-2 country code of the filing's country, such as `US`, `CA` or `GB`. `ZZ_EU` for an EU-wide filing, such as a Poland IOSS return.
         field :country_code, ::String, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('countryCode'), required: true } }
         # Return form the boxes follow, for example `CA_BC_PST`.
         field :return_form, ::String, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('returnForm'), required: true } }
