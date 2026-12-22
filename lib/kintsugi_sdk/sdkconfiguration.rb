@@ -88,9 +88,9 @@ module KintsugiSDK
       end
       @language = 'ruby'
       @openapi_doc_version = '2026-12-12'
-      @sdk_version = '6.0.0'
+      @sdk_version = '6.0.1'
       @gen_version = '2.973.8'
-      @user_agent = 'speakeasy-sdk/ruby 6.0.0 2.973.8 2026-12-12 kintsugi_sdk'
+      @user_agent = 'speakeasy-sdk/ruby 6.0.1 2.973.8 2026-12-12 kintsugi_sdk'
     end
 
     sig { returns([::String, T::Hash[::Symbol, ::String]]) }

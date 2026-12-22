@@ -22,14 +22,17 @@ module KintsugiSDK
         field :tax_id, ::String, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('taxId'), required: true } }
         # Whether the tax id passed validation for its country and type. Derived by Kintsugi; not accepted on write.
         field :is_valid, Crystalline::Boolean.new, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('isValid'), required: true } }
+        # Where the tax id is in its check with the tax authority. `unable_to_check` means the authority could not answer. `null` when Kintsugi does not check this organization's tax ids, or has not started. It does not change tax.
+        field :validation_status, Crystalline::Nilable.new(Models::Tenanted::PublicTaxIdValidationStatusEnum), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('validationStatus'), required: true, 'decoder': ::KintsugiSDK::Utils.enum_from_string(Models::Tenanted::PublicTaxIdValidationStatusEnum, false) } }
 
-        sig { params(id: ::String, country_code: ::String, public_customer_tax_type_enum: Models::Tenanted::PublicCustomerTaxTypeEnum, tax_id: ::String, is_valid: T::Boolean).void }
-        def initialize(id:, country_code:, public_customer_tax_type_enum:, tax_id:, is_valid:)
+        sig { params(id: ::String, country_code: ::String, public_customer_tax_type_enum: Models::Tenanted::PublicCustomerTaxTypeEnum, tax_id: ::String, is_valid: T::Boolean, validation_status: T.nilable(Models::Tenanted::PublicTaxIdValidationStatusEnum)).void }
+        def initialize(id:, country_code:, public_customer_tax_type_enum:, tax_id:, is_valid:, validation_status: nil)
           @id = id
           @country_code = country_code
           @public_customer_tax_type_enum = public_customer_tax_type_enum
           @tax_id = tax_id
           @is_valid = is_valid
+          @validation_status = validation_status
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -40,6 +43,7 @@ module KintsugiSDK
           return false unless @public_customer_tax_type_enum == other.public_customer_tax_type_enum
           return false unless @tax_id == other.tax_id
           return false unless @is_valid == other.is_valid
+          return false unless @validation_status == other.validation_status
           true
         end
       end

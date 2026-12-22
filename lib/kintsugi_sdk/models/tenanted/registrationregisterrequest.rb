@@ -20,6 +20,10 @@ module KintsugiSDK
         field :public_tax_type_enum, Crystalline::Nilable.new(Models::Tenanted::PublicTaxTypeEnum), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('taxType'), 'decoder': ::KintsugiSDK::Utils.enum_from_string(Models::Tenanted::PublicTaxTypeEnum, true) } }
         # State or province code to register in, within `countryCode`. Omit it for a country-level registration.
         field :state_code, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('stateCode') } }
+        # Code of the home rule city to register with, such as `DELTA`. Omit it to register statewide. With managed registrations, a city with no matching nexus is a 400 `invalid_request` and never falls back to the statewide registration.
+        field :locality, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('locality') } }
+        # The organization's tax ID, such as a VAT number. `GET /organization-details` returns it in `taxIds`. It replaces the one for the same country and state. Blank is ignored. Not saved if the request joins an existing registration. A refused request may still have saved it.
+        field :tax_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('taxId') } }
         # How often returns should be filed. Omit it and Kintsugi records UNKNOWN until the jurisdiction assigns one.
         field :filing_frequency, Crystalline::Nilable.new(Models::Tenanted::PublicFilingFrequencyEnum), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('filingFrequency'), 'decoder': ::KintsugiSDK::Utils.enum_from_string(Models::Tenanted::PublicFilingFrequencyEnum, true) } }
         # Set true to register a jurisdiction where nexus is not yet met, acknowledging you are registering ahead of the threshold.
@@ -41,8 +45,8 @@ module KintsugiSDK
         # Optional client-minted id for this confirm attempt. When present, duplicate submits of the same gesture can be grouped.
         field :request_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('requestId') } }
 
-        sig { params(country_code: ::String, registration_import_type: ::String, public_tax_type_enum: T.nilable(Models::Tenanted::PublicTaxTypeEnum), state_code: T.nilable(::String), filing_frequency: T.nilable(Models::Tenanted::PublicFilingFrequencyEnum), is_approaching: T.nilable(T::Boolean), vda: T.nilable(T::Boolean), registration_date: T.nilable(::Date), registration_email: T.nilable(::String), ior_number: T.nilable(::String), auto_registered: T.nilable(T::Boolean), comment: T.nilable(::String), is_pre_collecting: T.nilable(T::Boolean), request_id: T.nilable(::String)).void }
-        def initialize(country_code:, registration_import_type: 'DIRECT_REQUEST', public_tax_type_enum: nil, state_code: nil, filing_frequency: nil, is_approaching: false, vda: false, registration_date: nil, registration_email: nil, ior_number: nil, auto_registered: false, comment: nil, is_pre_collecting: false, request_id: nil)
+        sig { params(country_code: ::String, registration_import_type: ::String, public_tax_type_enum: T.nilable(Models::Tenanted::PublicTaxTypeEnum), state_code: T.nilable(::String), locality: T.nilable(::String), tax_id: T.nilable(::String), filing_frequency: T.nilable(Models::Tenanted::PublicFilingFrequencyEnum), is_approaching: T.nilable(T::Boolean), vda: T.nilable(T::Boolean), registration_date: T.nilable(::Date), registration_email: T.nilable(::String), ior_number: T.nilable(::String), auto_registered: T.nilable(T::Boolean), comment: T.nilable(::String), is_pre_collecting: T.nilable(T::Boolean), request_id: T.nilable(::String)).void }
+        def initialize(country_code:, registration_import_type: 'DIRECT_REQUEST', public_tax_type_enum: nil, state_code: nil, locality: nil, tax_id: nil, filing_frequency: nil, is_approaching: false, vda: false, registration_date: nil, registration_email: nil, ior_number: nil, auto_registered: false, comment: nil, is_pre_collecting: false, request_id: nil)
           @country_code = country_code
           unless registration_import_type == 'DIRECT_REQUEST'
             raise ::ArgumentError, 'Invalid value for registration_import_type'
@@ -50,6 +54,8 @@ module KintsugiSDK
           @registration_import_type = 'DIRECT_REQUEST'
           @public_tax_type_enum = public_tax_type_enum
           @state_code = state_code
+          @locality = locality
+          @tax_id = tax_id
           @filing_frequency = filing_frequency
           @is_approaching = is_approaching
           @vda = vda
@@ -69,6 +75,8 @@ module KintsugiSDK
           return false unless @registration_import_type == other.registration_import_type
           return false unless @public_tax_type_enum == other.public_tax_type_enum
           return false unless @state_code == other.state_code
+          return false unless @locality == other.locality
+          return false unless @tax_id == other.tax_id
           return false unless @filing_frequency == other.filing_frequency
           return false unless @is_approaching == other.is_approaching
           return false unless @vda == other.vda

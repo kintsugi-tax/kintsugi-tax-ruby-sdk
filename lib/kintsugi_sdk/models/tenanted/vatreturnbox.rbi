@@ -22,4 +22,8 @@ class KintsugiSDK::Models::Tenanted::VatReturnBox
   def tooltip=(str_); end
   def calculated(); end
   def calculated=(str_); end
+  def line_number(); end
+  def line_number=(str_); end
+  def column(); end
+  def column=(str_); end
 end

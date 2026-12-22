@@ -16,6 +16,10 @@ class KintsugiSDK::Models::Tenanted::RegistrationRegisterRequest
   def public_tax_type_enum=(str_); end
   def state_code(); end
   def state_code=(str_); end
+  def locality(); end
+  def locality=(str_); end
+  def tax_id(); end
+  def tax_id=(str_); end
   def filing_frequency(); end
   def filing_frequency=(str_); end
   def is_approaching(); end

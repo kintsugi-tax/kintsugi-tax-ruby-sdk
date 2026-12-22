@@ -90,6 +90,8 @@ req = Models::Ops::ListCustomersCustomersGetRequest.new(
   country: 'US,CA',
   state: 'CA,NY',
   source: 'SHOPIFY,API',
+  tax_id_validation_status: 'invalid,unable_to_check',
+  api_version: Date.parse('2026-12-12'),
   organization_id: 'orgn_12345',
   connection_id: 'conn_12345',
   entity_id: 'realm_12345',

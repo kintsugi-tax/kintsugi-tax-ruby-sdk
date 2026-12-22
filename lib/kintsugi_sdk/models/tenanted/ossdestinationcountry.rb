@@ -7,12 +7,12 @@
 module KintsugiSDK
   module Models
     module Tenanted
-      # VAT owed to one EU destination country.
+      # VAT owed to one EU destination country, or to one rate line of it on an IOSS return.
       class OssDestinationCountry
         extend T::Sig
         include Crystalline::MetadataFields
 
-        # ISO 3166-1 alpha-2 country code of the destination country, such as `US`, `CA` or `GB`.
+        # ISO 3166-1 alpha-2 country code of the EU destination country, such as `DE` or `FR`.
         field :country_code, ::String, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('countryCode'), required: true } }
         # Name of the destination country.
         field :country_name, ::String, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('countryName'), required: true } }
