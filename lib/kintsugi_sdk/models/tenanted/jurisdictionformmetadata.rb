@@ -22,7 +22,7 @@ module KintsugiSDK
         field :security_questions_max, ::Integer, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('securityQuestionsMax'), required: true } }
         # Help-center links to guide the user through this jurisdiction.
         field :help_articles, Crystalline::Nilable.new(Crystalline::Array.new(Models::Tenanted::HelpArticle)), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('helpArticles') } }
-        # Filing frequencies to offer for this jurisdiction. Empty when the full standard set applies.
+        # Filing frequencies the jurisdiction allows for a sales tax account. A use tax account can allow fewer.
         field :filing_frequencies, Crystalline::Nilable.new(Crystalline::Array.new(::String)), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('filingFrequencies') } }
         # Tax authority portal this jurisdiction's credentials sign in to. `null` when none is recorded.
         field :portal_website_url, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('portalWebsiteUrl') } }

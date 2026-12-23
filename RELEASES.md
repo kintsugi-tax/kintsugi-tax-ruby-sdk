@@ -69,3 +69,13 @@ Based on:
 - [ruby v6.0.1] .
 ### Releases
 - [Ruby Gems v6.0.1] https://rubygems.org/gems/kintsugi_sdk/versions/6.0.1 - .
+
+## 2026-12-23 00:14:27
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.8 (2.973.9) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [ruby v6.0.2] .
+### Releases
+- [Ruby Gems v6.0.2] https://rubygems.org/gems/kintsugi_sdk/versions/6.0.2 - .
