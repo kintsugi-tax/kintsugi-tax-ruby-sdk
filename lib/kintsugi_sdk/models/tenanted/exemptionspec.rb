@@ -14,10 +14,9 @@ module KintsugiSDK
 
         # Scope of the exemption certificate.
         #
-        # ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-        # specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-        # rules. ``PARTIAL`` is a customer exemption for a named certificate form
-        # that reduces tax rather than removing it.
+        # ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+        # sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+        # tax from a named form. California MPU types are Regular or Blanket.
         field :public_exemption_type_enum, Models::Tenanted::PublicExemptionTypeEnum, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('exemptionType'), required: true, 'decoder': ::KintsugiSDK::Utils.enum_from_string(Models::Tenanted::PublicExemptionTypeEnum, false) } }
         # First day the exemption is in force, as YYYY-MM-DD.
         field :start_date, ::Date, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('startDate'), required: true, 'decoder': ::KintsugiSDK::Utils.date_from_iso_format(false) } }
@@ -31,7 +30,7 @@ module KintsugiSDK
         field :country_code, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('countryCode') } }
         # State or province code to scope the exemption to. Validated against `countryCode` when you send both; an unrecognized pair returns 400.
         field :jurisdiction, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('jurisdiction') } }
-        # Whether the exemption is claimed on the basis of resale.
+        # Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`.
         field :reseller, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('reseller') } }
         # Federal Employer Identification Number to record.
         field :fein, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('fein') } }
