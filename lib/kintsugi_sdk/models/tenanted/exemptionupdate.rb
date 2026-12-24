@@ -7,18 +7,18 @@
 module KintsugiSDK
   module Models
     module Tenanted
-      # Fields accepted when updating an exemption. Send only what you change.
+      # Fields accepted when updating an exemption.
       #
-      # Omitted fields are unchanged. `null` clears only `endDate`, `fein` and
-      # `salesTaxId`; `null` on any other field is a 422. A partial exemption's
-      # `certificateType` cannot change; create a new exemption instead.
+      # Omitted fields are unchanged, except `status` and `endDate` (see each). `null`
+      # clears only `endDate`, `fein` and `salesTaxId`; on any other field it is a 422.
+      # A partial exemption's `certificateType` cannot change; create a new one instead.
       class ExemptionUpdate
         extend T::Sig
         include Crystalline::MetadataFields
 
         # First day the exemption is in force, as YYYY-MM-DD. Omit to leave unchanged.
         field :start_date, Crystalline::Nilable.new(::Date), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('startDate'), 'decoder': ::KintsugiSDK::Utils.date_from_iso_format(true) } }
-        # Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace.
+        # Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and makes their other active exemptions `wholesale`.
         field :reseller, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('reseller') } }
         # Statuses an exemption may be created or updated with. ARCHIVED is not one.
         field :public_exemption_write_status_enum, Crystalline::Nilable.new(Models::Tenanted::PublicExemptionWriteStatusEnum), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('status'), 'decoder': ::KintsugiSDK::Utils.enum_from_string(Models::Tenanted::PublicExemptionWriteStatusEnum, true) } }
