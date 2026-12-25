@@ -51,8 +51,10 @@ module KintsugiSDK
 
         field :external_friendly_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('external_friendly_id') } }
 
-        sig { params(address_status: T.nilable(Models::V1::AddressStatus), phone: T.nilable(::String), street_1: T.nilable(::String), street_2: T.nilable(::String), city: T.nilable(::String), county: T.nilable(::String), state: T.nilable(::String), postal_code: T.nilable(::String), country: T.nilable(Models::V1::CountryCodeEnum), full_address: T.nilable(::String), external_id: T.nilable(::String), name: T.nilable(::String), email: T.nilable(::String), company_name: T.nilable(::String), organization_id: T.nilable(::String), connection_id: T.nilable(::String), source: T.nilable(Models::V1::SourceEnum), registration_number: T.nilable(::String), external_friendly_id: T.nilable(::String)).void }
-        def initialize(address_status: nil, phone: nil, street_1: nil, street_2: nil, city: nil, county: nil, state: nil, postal_code: nil, country: nil, full_address: nil, external_id: nil, name: nil, email: nil, company_name: nil, organization_id: nil, connection_id: nil, source: nil, registration_number: nil, external_friendly_id: nil)
+        field :customer_group_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('customer_group_id') } }
+
+        sig { params(address_status: T.nilable(Models::V1::AddressStatus), phone: T.nilable(::String), street_1: T.nilable(::String), street_2: T.nilable(::String), city: T.nilable(::String), county: T.nilable(::String), state: T.nilable(::String), postal_code: T.nilable(::String), country: T.nilable(Models::V1::CountryCodeEnum), full_address: T.nilable(::String), external_id: T.nilable(::String), name: T.nilable(::String), email: T.nilable(::String), company_name: T.nilable(::String), organization_id: T.nilable(::String), connection_id: T.nilable(::String), source: T.nilable(Models::V1::SourceEnum), registration_number: T.nilable(::String), external_friendly_id: T.nilable(::String), customer_group_id: T.nilable(::String)).void }
+        def initialize(address_status: nil, phone: nil, street_1: nil, street_2: nil, city: nil, county: nil, state: nil, postal_code: nil, country: nil, full_address: nil, external_id: nil, name: nil, email: nil, company_name: nil, organization_id: nil, connection_id: nil, source: nil, registration_number: nil, external_friendly_id: nil, customer_group_id: nil)
           @address_status = address_status
           @phone = phone
           @street_1 = street_1
@@ -72,6 +74,7 @@ module KintsugiSDK
           @source = source
           @registration_number = registration_number
           @external_friendly_id = external_friendly_id
+          @customer_group_id = customer_group_id
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -96,6 +99,7 @@ module KintsugiSDK
           return false unless @source == other.source
           return false unless @registration_number == other.registration_number
           return false unless @external_friendly_id == other.external_friendly_id
+          return false unless @customer_group_id == other.customer_group_id
           true
         end
       end

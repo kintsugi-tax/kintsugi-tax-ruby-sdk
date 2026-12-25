@@ -20,11 +20,17 @@ module KintsugiSDK
         field :public_oss_type_enum, Crystalline::Nilable.new(Models::Tenanted::PublicOssTypeEnum), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('ossType'), 'decoder': ::KintsugiSDK::Utils.enum_from_string(Models::Tenanted::PublicOssTypeEnum, true) } }
         # Set true for a scheme you already hold and are bringing into Kintsugi, rather than one you are asking Kintsugi to register for you.
         field :imported, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('imported') } }
+        # Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored encrypted and write-only: reveal it through the credentials reveal endpoint.
+        field :username, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('username') } }
+        # Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and write-only: reveal it through the credentials reveal endpoint.
+        field :password, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('password') } }
+        # Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal endpoint. An empty list stores none.
+        field :security_questions, Crystalline::Nilable.new(Crystalline::Array.new(Models::Tenanted::PublicSecurityQuestion)), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('securityQuestions') } }
         # Optional client-minted id for this confirm attempt. When present, duplicate submits of the same gesture can be grouped.
         field :request_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('requestId') } }
 
-        sig { params(oss_member_state_of_identification_code: ::String, registration_import_type: ::String, public_oss_type_enum: T.nilable(Models::Tenanted::PublicOssTypeEnum), imported: T.nilable(T::Boolean), request_id: T.nilable(::String)).void }
-        def initialize(oss_member_state_of_identification_code:, registration_import_type: 'OSS', public_oss_type_enum: nil, imported: false, request_id: nil)
+        sig { params(oss_member_state_of_identification_code: ::String, registration_import_type: ::String, public_oss_type_enum: T.nilable(Models::Tenanted::PublicOssTypeEnum), imported: T.nilable(T::Boolean), username: T.nilable(::String), password: T.nilable(::String), security_questions: T.nilable(T::Array[Models::Tenanted::PublicSecurityQuestion]), request_id: T.nilable(::String)).void }
+        def initialize(oss_member_state_of_identification_code:, registration_import_type: 'OSS', public_oss_type_enum: nil, imported: false, username: nil, password: nil, security_questions: nil, request_id: nil)
           @oss_member_state_of_identification_code = oss_member_state_of_identification_code
           unless registration_import_type == 'OSS'
             raise ::ArgumentError, 'Invalid value for registration_import_type'
@@ -32,6 +38,9 @@ module KintsugiSDK
           @registration_import_type = 'OSS'
           @public_oss_type_enum = public_oss_type_enum
           @imported = imported
+          @username = username
+          @password = password
+          @security_questions = security_questions
           @request_id = request_id
         end
 
@@ -42,6 +51,9 @@ module KintsugiSDK
           return false unless @registration_import_type == other.registration_import_type
           return false unless @public_oss_type_enum == other.public_oss_type_enum
           return false unless @imported == other.imported
+          return false unless @username == other.username
+          return false unless @password == other.password
+          return false unless @security_questions == other.security_questions
           return false unless @request_id == other.request_id
           true
         end
