@@ -12,6 +12,8 @@ class KintsugiSDK::Models::Tenanted::RegistrationCreate
   def country_code=(str_); end
   def public_filing_frequency_enum(); end
   def public_filing_frequency_enum=(str_); end
+  def public_tax_type_enum(); end
+  def public_tax_type_enum=(str_); end
   def state_code(); end
   def state_code=(str_); end
   def state_name(); end
@@ -46,6 +48,22 @@ class KintsugiSDK::Models::Tenanted::RegistrationCreate
   def ior_number=(str_); end
   def request_id(); end
   def request_id=(str_); end
+  def create_back_filing(); end
+  def create_back_filing=(str_); end
+  def period_end_month(); end
+  def period_end_month=(str_); end
+  def tax_id(); end
+  def tax_id=(str_); end
+  def is_pre_collecting(); end
+  def is_pre_collecting=(str_); end
+  def username(); end
+  def username=(str_); end
+  def password(); end
+  def password=(str_); end
+  def pin(); end
+  def pin=(str_); end
+  def security_questions(); end
+  def security_questions=(str_); end
   def jurisdiction_specific_fields(); end
   def jurisdiction_specific_fields=(str_); end
   def registration_import_type(); end

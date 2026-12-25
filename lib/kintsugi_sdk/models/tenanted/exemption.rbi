@@ -32,6 +32,8 @@ class KintsugiSDK::Models::Tenanted::Exemption
   def transaction_id=(str_); end
   def certificate_type(); end
   def certificate_type=(str_); end
+  def jurisdiction_use_percent(); end
+  def jurisdiction_use_percent=(str_); end
   def country_code(); end
   def country_code=(str_); end
   def jurisdiction(); end
