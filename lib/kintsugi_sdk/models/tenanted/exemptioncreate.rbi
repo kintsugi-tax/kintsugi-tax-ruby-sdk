@@ -18,6 +18,8 @@ class KintsugiSDK::Models::Tenanted::ExemptionCreate
   def public_exemption_write_status_enum=(str_); end
   def certificate_type(); end
   def certificate_type=(str_); end
+  def jurisdiction_use_percent(); end
+  def jurisdiction_use_percent=(str_); end
   def end_date(); end
   def end_date=(str_); end
   def country_code(); end

@@ -386,7 +386,7 @@ module KintsugiSDK
     end
 
 
-    sig { params(security: Models::Ops::CreateRegistrationRegistrationsPostSecurity, request: Models::Ops::CreateRegistrationRegistrationsPostRequest, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(Models::Tenanted::Registration) }
+    sig { params(security: Models::Ops::CreateRegistrationRegistrationsPostSecurity, request: Models::Ops::CreateRegistrationRegistrationsPostRequest, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(Models::Ops::CreateRegistrationRegistrationsPostResponse) }
     def create_registration_registrations_post(security:, request:, timeout_ms: nil, http_headers: nil)
       # create_registration_registrations_post - Create a registration
       # Register in one jurisdiction or record a registration you already hold. Send an `Organization-Id`, `Connection-Id` or `Entity-Id` header to say which organization it belongs to
@@ -396,6 +396,8 @@ module KintsugiSDK
       # DIRECT_REQUEST asks Kintsugi to obtain a registration you do not yet hold, rather than recording one you already have. Kintsugi resolves the jurisdiction from `countryCode`, `stateCode`, `taxType` and `locality`, opens the registration in PROCESSING for its team to complete, and requires a paid plan that includes managed registrations. A free plan is refused with 403 PLAN_UPGRADE_REQUIRED. A paid plan that does not include managed registrations is refused with 403 FORBIDDEN. A direct request for a use tax jurisdiction by an organization without Use Tax is refused with 403 PLAN_UPGRADE_REQUIRED
       #
       # Use `POST /registration-preflights` first to see whether an existing registration would cover it
+      #
+      # A REGULAR or OSS create can carry the portal sign-in you already hold: `username`, `password`, `securityQuestions`, and on REGULAR a `pin`. They are write-only. Sending a value in any of them needs the access that `PATCH /registrations/{registrationId}/credentials` needs, else 403 FORBIDDEN. A `null`, or an empty `securityQuestions` list, stores nothing and needs no extra access
       #
       # An SST registration is write-only on this surface. It records the organization's Streamlined Sales Tax enrollment and sign-in, and unlike a REGULAR or OSS registration it is not returned by `GET /registrations/{registrationId}` or the list
       url, params = @sdk_configuration.get_server_details
@@ -488,13 +490,32 @@ module KintsugiSDK
             response: http_response
           )
           response_data = http_response.env.response_body
-          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Tenanted::Registration)
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Tenanted::RegistrationCreateResult)
+          result = obj
+          response = Models::Ops::CreateRegistrationRegistrationsPostResponse.new(
+            result: result,
+            headers: {}
+          )
 
-          return obj
+          return response
         else
           raise ::KintsugiSDK::Models::Errors::APIError.new(status_code: http_response.status, body: http_response.env.response_body, raw_response: http_response), 'Unknown content type received'
         end
       elsif Utils.match_status_code(http_response.status, ['400', '401', '403', '404', '409', '422'])
+        if Utils.match_content_type(content_type, 'application/json')
+          @sdk_configuration.hooks.after_success(
+            hook_ctx: SDKHooks::AfterSuccessHookContext.new(
+              hook_ctx: hook_ctx
+            ),
+            response: http_response
+          )
+          response_data = http_response.env.response_body
+          obj = Crystalline.unmarshal_json(::JSON.parse(response_data), Models::Tenanted::ErrorEnvelope)
+          raise obj
+        else
+          raise ::KintsugiSDK::Models::Errors::APIError.new(status_code: http_response.status, body: http_response.env.response_body, raw_response: http_response), 'Unknown content type received'
+        end
+      elsif Utils.match_status_code(http_response.status, ['503'])
         if Utils.match_content_type(content_type, 'application/json')
           @sdk_configuration.hooks.after_success(
             hook_ctx: SDKHooks::AfterSuccessHookContext.new(
