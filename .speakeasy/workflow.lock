@@ -1,9 +1,9 @@
-speakeasyVersion: 1.814.7
+speakeasyVersion: 1.814.8
 sources:
     kintsugi-overlay:
         sourceNamespace: kintsugi-overlay
-        sourceRevisionDigest: sha256:d986d8328da8c9c38890a4a2fb927f533f45922db16ab9c0840109f3d64996ad
-        sourceBlobDigest: sha256:6f8a5008f40d1917930a7b94a7d4ce9b1a147ad25d32c134841b1c450fdcf128
+        sourceRevisionDigest: sha256:4cd9a8cdb63e84bb1bcb07ce51635510d88a6a58002b95a821ec4f4b061cbd65
+        sourceBlobDigest: sha256:2737e973a87d4fc3856651297b248100e682376de8caaa20f01535f251c76d2a
         tags:
             - latest
             - "2026-12-12"
@@ -11,10 +11,10 @@ targets:
     ruby:
         source: kintsugi-overlay
         sourceNamespace: kintsugi-overlay
-        sourceRevisionDigest: sha256:d986d8328da8c9c38890a4a2fb927f533f45922db16ab9c0840109f3d64996ad
-        sourceBlobDigest: sha256:6f8a5008f40d1917930a7b94a7d4ce9b1a147ad25d32c134841b1c450fdcf128
+        sourceRevisionDigest: sha256:4cd9a8cdb63e84bb1bcb07ce51635510d88a6a58002b95a821ec4f4b061cbd65
+        sourceBlobDigest: sha256:2737e973a87d4fc3856651297b248100e682376de8caaa20f01535f251c76d2a
         codeSamplesNamespace: kintsugi-overlay-ruby-code-samples
-        codeSamplesRevisionDigest: sha256:f2798ec2f7cfb8b1a42fc178f5b0563a7ddbedb266d2e4beeb3be4196164fbf6
+        codeSamplesRevisionDigest: sha256:73c2e5fd0929526aea390cdb02166393a2643da2bf30c6d1820c604cfea08d28
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

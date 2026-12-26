@@ -7,8 +7,8 @@
 module KintsugiSDK
   module Models
     module V1
-
-      class ExemptionCreate
+      # ``POST /v1/exemptions`` body. MPU writes stay on the tenanted API.
+      class V1ExemptionCreate
         extend T::Sig
         include Crystalline::MetadataFields
 

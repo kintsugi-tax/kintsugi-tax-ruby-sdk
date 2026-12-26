@@ -16,6 +16,8 @@ module KintsugiSDK
         field :country_code, ::String, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('countryCode'), required: true } }
         # How often returns are filed against a registration.
         field :public_filing_frequency_enum, Models::Tenanted::PublicFilingFrequencyEnum, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('filingFrequency'), required: true, 'decoder': ::KintsugiSDK::Utils.enum_from_string(Models::Tenanted::PublicFilingFrequencyEnum, false) } }
+        # Which taxes a registration account covers.
+        field :public_tax_type_enum, Crystalline::Nilable.new(Models::Tenanted::PublicTaxTypeEnum), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('taxType'), 'decoder': ::KintsugiSDK::Utils.enum_from_string(Models::Tenanted::PublicTaxTypeEnum, true) } }
         # State or province code to register in, within `countryCode`. Omit it for a country-level registration.
         field :state_code, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('stateCode') } }
         # Display name of the state or province. Omit it and Kintsugi derives it from `countryCode` and `stateCode`.
@@ -50,15 +52,32 @@ module KintsugiSDK
         field :ior_number, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('iorNumber') } }
         # Optional client-minted id for this confirm attempt. When present, duplicate submits of the same gesture can be grouped.
         field :request_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('requestId') } }
+        # Set true to also file the one period before the first filing period of a US registration. Needs `registrationDate`. If it cannot be filed, the registration is still created and `backFilingNotice` says why. The notice is `null` while that is undecided, such as with an UNKNOWN `filingFrequency`.
+        field :create_back_filing, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('createBackFiling') } }
+        # Month, 1 to 12, on which each filing period ends, for a filer whose fiscal year is offset from the calendar. Omit it for calendar periods. A jurisdiction or frequency without offset periods is a 400.
+        field :period_end_month, Crystalline::Nilable.new(::Integer), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('periodEndMonth') } }
+        # The organization's tax ID for this jurisdiction, such as a VAT number. It is saved on the organization, and `GET /organization-details` returns it in `taxIds`. It replaces the one for the same country and state. An empty value is ignored. An organization with no business details is a 400.
+        field :tax_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('taxId') } }
+        # Set true to collect tax now and send the details later. The registration opens in PROCESSING, and `filingFrequency` is then UNKNOWN, or the only frequency the jurisdiction offers. Sending it with `taxType` RETAIL_DELIVERY_FEE is a 400 `invalid_request`.
+        field :is_pre_collecting, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('isPreCollecting') } }
+        # Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored encrypted and write-only: reveal it through the credentials reveal endpoint.
+        field :username, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('username') } }
+        # Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and write-only: reveal it through the credentials reveal endpoint.
+        field :password, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('password') } }
+        # PIN for the jurisdiction's portal, up to 200 characters. Stored encrypted and write-only. It is kept only where the portal uses a PIN, and ignored elsewhere.
+        field :pin, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('pin') } }
+        # Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal endpoint. An empty list stores none.
+        field :security_questions, Crystalline::Nilable.new(Crystalline::Array.new(Models::Tenanted::PublicSecurityQuestion)), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('securityQuestions') } }
         # Values this jurisdiction requires, such as a portal id or a state account code. Names are camelCase and differ by jurisdiction. A jurisdiction that needs none rejects this field. A single local rate date sent here is ignored. Credentials are readable only through the reveal endpoint.
         field :jurisdiction_specific_fields, Crystalline::Nilable.new(Crystalline::Hash.new(::Symbol, Crystalline::Union.new(::String, ::Integer, Crystalline::Boolean.new))), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('jurisdictionSpecificFields') } }
         # Discriminates this from an SST or EU OSS registration. Defaults to REGULAR.
         field :registration_import_type, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('registrationImportType') } }
 
-        sig { params(country_code: ::String, public_filing_frequency_enum: Models::Tenanted::PublicFilingFrequencyEnum, state_code: T.nilable(::String), state_name: T.nilable(::String), registration_date: T.nilable(::Date), registration_email: T.nilable(::String), create_filings_from: T.nilable(::Date), registration_requested: T.nilable(::DateTime), registration_completed: T.nilable(::DateTime), deregistration_requested: T.nilable(::DateTime), deregistration_completed: T.nilable(::DateTime), auto_registered: T.nilable(T::Boolean), do_not_file: T.nilable(T::Boolean), registrations_regime: T.nilable(Models::Tenanted::PublicRegistrationsRegimeEnum), change_regime_status: T.nilable(Models::Tenanted::PublicChangeRegimeStatusEnum), comment: T.nilable(::String), sales_tax_id: T.nilable(::String), ior_number: T.nilable(::String), request_id: T.nilable(::String), jurisdiction_specific_fields: T.nilable(T::Hash[::Symbol, T.any(::String, ::Integer, T::Boolean)]), registration_import_type: T.nilable(::String)).void }
-        def initialize(country_code:, public_filing_frequency_enum:, state_code: nil, state_name: nil, registration_date: nil, registration_email: nil, create_filings_from: nil, registration_requested: nil, registration_completed: nil, deregistration_requested: nil, deregistration_completed: nil, auto_registered: false, do_not_file: false, registrations_regime: nil, change_regime_status: nil, comment: nil, sales_tax_id: nil, ior_number: nil, request_id: nil, jurisdiction_specific_fields: nil, registration_import_type: 'REGULAR')
+        sig { params(country_code: ::String, public_filing_frequency_enum: Models::Tenanted::PublicFilingFrequencyEnum, public_tax_type_enum: T.nilable(Models::Tenanted::PublicTaxTypeEnum), state_code: T.nilable(::String), state_name: T.nilable(::String), registration_date: T.nilable(::Date), registration_email: T.nilable(::String), create_filings_from: T.nilable(::Date), registration_requested: T.nilable(::DateTime), registration_completed: T.nilable(::DateTime), deregistration_requested: T.nilable(::DateTime), deregistration_completed: T.nilable(::DateTime), auto_registered: T.nilable(T::Boolean), do_not_file: T.nilable(T::Boolean), registrations_regime: T.nilable(Models::Tenanted::PublicRegistrationsRegimeEnum), change_regime_status: T.nilable(Models::Tenanted::PublicChangeRegimeStatusEnum), comment: T.nilable(::String), sales_tax_id: T.nilable(::String), ior_number: T.nilable(::String), request_id: T.nilable(::String), create_back_filing: T.nilable(T::Boolean), period_end_month: T.nilable(::Integer), tax_id: T.nilable(::String), is_pre_collecting: T.nilable(T::Boolean), username: T.nilable(::String), password: T.nilable(::String), pin: T.nilable(::String), security_questions: T.nilable(T::Array[Models::Tenanted::PublicSecurityQuestion]), jurisdiction_specific_fields: T.nilable(T::Hash[::Symbol, T.any(::String, ::Integer, T::Boolean)]), registration_import_type: T.nilable(::String)).void }
+        def initialize(country_code:, public_filing_frequency_enum:, public_tax_type_enum: nil, state_code: nil, state_name: nil, registration_date: nil, registration_email: nil, create_filings_from: nil, registration_requested: nil, registration_completed: nil, deregistration_requested: nil, deregistration_completed: nil, auto_registered: false, do_not_file: false, registrations_regime: nil, change_regime_status: nil, comment: nil, sales_tax_id: nil, ior_number: nil, request_id: nil, create_back_filing: false, period_end_month: nil, tax_id: nil, is_pre_collecting: false, username: nil, password: nil, pin: nil, security_questions: nil, jurisdiction_specific_fields: nil, registration_import_type: 'REGULAR')
           @country_code = country_code
           @public_filing_frequency_enum = public_filing_frequency_enum
+          @public_tax_type_enum = public_tax_type_enum
           @state_code = state_code
           @state_name = state_name
           @registration_date = registration_date
@@ -76,6 +95,14 @@ module KintsugiSDK
           @sales_tax_id = sales_tax_id
           @ior_number = ior_number
           @request_id = request_id
+          @create_back_filing = create_back_filing
+          @period_end_month = period_end_month
+          @tax_id = tax_id
+          @is_pre_collecting = is_pre_collecting
+          @username = username
+          @password = password
+          @pin = pin
+          @security_questions = security_questions
           @jurisdiction_specific_fields = jurisdiction_specific_fields
           unless registration_import_type == 'REGULAR'
             raise ::ArgumentError, 'Invalid value for registration_import_type'
@@ -88,6 +115,7 @@ module KintsugiSDK
           return false unless other.is_a? self.class
           return false unless @country_code == other.country_code
           return false unless @public_filing_frequency_enum == other.public_filing_frequency_enum
+          return false unless @public_tax_type_enum == other.public_tax_type_enum
           return false unless @state_code == other.state_code
           return false unless @state_name == other.state_name
           return false unless @registration_date == other.registration_date
@@ -105,6 +133,14 @@ module KintsugiSDK
           return false unless @sales_tax_id == other.sales_tax_id
           return false unless @ior_number == other.ior_number
           return false unless @request_id == other.request_id
+          return false unless @create_back_filing == other.create_back_filing
+          return false unless @period_end_month == other.period_end_month
+          return false unless @tax_id == other.tax_id
+          return false unless @is_pre_collecting == other.is_pre_collecting
+          return false unless @username == other.username
+          return false unless @password == other.password
+          return false unless @pin == other.pin
+          return false unless @security_questions == other.security_questions
           return false unless @jurisdiction_specific_fields == other.jurisdiction_specific_fields
           return false unless @registration_import_type == other.registration_import_type
           true

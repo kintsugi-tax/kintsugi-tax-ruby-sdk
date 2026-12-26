@@ -88,7 +88,7 @@ s = ::KintsugiSDK::OpenApiSDK.new(
 
 req = Models::Ops::CreateExemptionV1ExemptionsPostRequest.new(
   x_organization_id: 'org_12345',
-  exemption_create: Models::V1::ExemptionCreate.new(
+  v1_exemption_create: Models::V1::V1ExemptionCreate.new(
     exemption_type: Models::V1::ExemptionType::WHOLESALE,
     jurisdiction: 'CA',
     country_code: Models::V1::CountryCodeEnum::US,
