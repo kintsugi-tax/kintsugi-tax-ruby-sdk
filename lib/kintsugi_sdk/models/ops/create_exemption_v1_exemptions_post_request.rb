@@ -13,20 +13,20 @@ module KintsugiSDK
         include Crystalline::MetadataFields
 
 
-        field :exemption_create, Models::V1::ExemptionCreate, { 'request': { 'media_type': 'application/json' } }
+        field :v1_exemption_create, Models::V1::V1ExemptionCreate, { 'request': { 'media_type': 'application/json' } }
         # The unique identifier for the organization making the request
         field :x_organization_id, Crystalline::Nilable.new(::String), { 'header': { 'field_name': 'x-organization-id', 'style': 'simple', 'explode': false } }
 
-        sig { params(exemption_create: Models::V1::ExemptionCreate, x_organization_id: T.nilable(::String)).void }
-        def initialize(exemption_create:, x_organization_id: nil)
-          @exemption_create = exemption_create
+        sig { params(v1_exemption_create: Models::V1::V1ExemptionCreate, x_organization_id: T.nilable(::String)).void }
+        def initialize(v1_exemption_create:, x_organization_id: nil)
+          @v1_exemption_create = v1_exemption_create
           @x_organization_id = x_organization_id
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
         def ==(other)
           return false unless other.is_a? self.class
-          return false unless @exemption_create == other.exemption_create
+          return false unless @v1_exemption_create == other.v1_exemption_create
           return false unless @x_organization_id == other.x_organization_id
           true
         end
