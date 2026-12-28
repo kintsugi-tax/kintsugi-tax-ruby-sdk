@@ -15,6 +15,9 @@ module KintsugiSDK
           TRANSACTION = new('transaction')
           REVERSE_CHARGE = new('reverse_charge')
           PARTIAL = new('partial')
+          MPU_REGULAR_LONG_TERM_PURCHASE = new('mpu_regular_long_term_purchase')
+          MPU_REGULAR_ONE_TIME_PURCHASE = new('mpu_regular_one_time_purchase')
+          MPU_BLANKET = new('mpu_blanket')
         end
       end
     end
