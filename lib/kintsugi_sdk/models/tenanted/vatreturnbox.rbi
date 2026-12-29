@@ -26,4 +26,6 @@ class KintsugiSDK::Models::Tenanted::VatReturnBox
   def line_number=(str_); end
   def column(); end
   def column=(str_); end
+  def value_text(); end
+  def value_text=(str_); end
 end
