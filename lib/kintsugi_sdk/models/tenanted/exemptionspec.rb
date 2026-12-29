@@ -14,10 +14,9 @@ module KintsugiSDK
 
         # Scope of the exemption certificate.
         #
-        # ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-        # specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-        # rules. ``PARTIAL`` is a customer exemption for a named certificate form
-        # that reduces tax rather than removing it.
+        # ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+        # sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+        # tax from a named form. California MPU types are Regular or Blanket.
         field :public_exemption_type_enum, Models::Tenanted::PublicExemptionTypeEnum, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('exemptionType'), required: true, 'decoder': ::KintsugiSDK::Utils.enum_from_string(Models::Tenanted::PublicExemptionTypeEnum, false) } }
         # First day the exemption is in force, as YYYY-MM-DD.
         field :start_date, ::Date, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('startDate'), required: true, 'decoder': ::KintsugiSDK::Utils.date_from_iso_format(false) } }
@@ -25,25 +24,28 @@ module KintsugiSDK
         field :public_exemption_write_status_enum, Crystalline::Nilable.new(Models::Tenanted::PublicExemptionWriteStatusEnum), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('status'), 'decoder': ::KintsugiSDK::Utils.enum_from_string(Models::Tenanted::PublicExemptionWriteStatusEnum, true) } }
         # Partial-exemption form code, such as CDTFA-230-M. Required when `exemptionType` is `partial`. Omit it for every other type.
         field :certificate_type, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('certificateType') } }
+        # In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100). Required for Regular MPU types; omit for Blanket and non-MPU.
+        field :jurisdiction_use_percent, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('jurisdictionUsePercent') } }
         # Last day the exemption is in force, as YYYY-MM-DD. Omit it, or send `null`, for an exemption that does not expire. Must not precede `startDate`.
         field :end_date, Crystalline::Nilable.new(::Date), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('endDate'), 'decoder': ::KintsugiSDK::Utils.date_from_iso_format(true) } }
         # ISO 3166-1 alpha-2 country code to scope the exemption to, such as `US`, `CA` or `GB`. An unrecognized code returns 400.
         field :country_code, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('countryCode') } }
         # State or province code to scope the exemption to. Validated against `countryCode` when you send both; an unrecognized pair returns 400.
         field :jurisdiction, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('jurisdiction') } }
-        # Whether the exemption is claimed on the basis of resale.
+        # Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`.
         field :reseller, Crystalline::Nilable.new(Crystalline::Boolean.new), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('reseller') } }
         # Federal Employer Identification Number to record.
         field :fein, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('fein') } }
         # Sales tax registration number to record.
         field :sales_tax_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('salesTaxId') } }
 
-        sig { params(public_exemption_type_enum: Models::Tenanted::PublicExemptionTypeEnum, start_date: ::Date, public_exemption_write_status_enum: T.nilable(Models::Tenanted::PublicExemptionWriteStatusEnum), certificate_type: T.nilable(::String), end_date: T.nilable(::Date), country_code: T.nilable(::String), jurisdiction: T.nilable(::String), reseller: T.nilable(T::Boolean), fein: T.nilable(::String), sales_tax_id: T.nilable(::String)).void }
-        def initialize(public_exemption_type_enum:, start_date:, public_exemption_write_status_enum: nil, certificate_type: nil, end_date: nil, country_code: nil, jurisdiction: nil, reseller: false, fein: nil, sales_tax_id: nil)
+        sig { params(public_exemption_type_enum: Models::Tenanted::PublicExemptionTypeEnum, start_date: ::Date, public_exemption_write_status_enum: T.nilable(Models::Tenanted::PublicExemptionWriteStatusEnum), certificate_type: T.nilable(::String), jurisdiction_use_percent: T.nilable(::String), end_date: T.nilable(::Date), country_code: T.nilable(::String), jurisdiction: T.nilable(::String), reseller: T.nilable(T::Boolean), fein: T.nilable(::String), sales_tax_id: T.nilable(::String)).void }
+        def initialize(public_exemption_type_enum:, start_date:, public_exemption_write_status_enum: nil, certificate_type: nil, jurisdiction_use_percent: nil, end_date: nil, country_code: nil, jurisdiction: nil, reseller: false, fein: nil, sales_tax_id: nil)
           @public_exemption_type_enum = public_exemption_type_enum
           @start_date = start_date
           @public_exemption_write_status_enum = public_exemption_write_status_enum
           @certificate_type = certificate_type
+          @jurisdiction_use_percent = jurisdiction_use_percent
           @end_date = end_date
           @country_code = country_code
           @jurisdiction = jurisdiction
@@ -59,6 +61,7 @@ module KintsugiSDK
           return false unless @start_date == other.start_date
           return false unless @public_exemption_write_status_enum == other.public_exemption_write_status_enum
           return false unless @certificate_type == other.certificate_type
+          return false unless @jurisdiction_use_percent == other.jurisdiction_use_percent
           return false unless @end_date == other.end_date
           return false unless @country_code == other.country_code
           return false unless @jurisdiction == other.jurisdiction

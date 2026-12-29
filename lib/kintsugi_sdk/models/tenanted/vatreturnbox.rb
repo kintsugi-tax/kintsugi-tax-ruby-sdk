@@ -30,9 +30,11 @@ module KintsugiSDK
         field :line_number, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('lineNumber') } }
         # Column of the line this box fills: `NET` for the net amount, or `VAT` for the right-hand column. That holds the VAT amount on a calculated line, or the entered value, such as a tick box, on a line the filer fills in. Set only for the German return, null for every other one.
         field :column, Crystalline::Nilable.new(Models::Tenanted::VatReturnBoxColumn), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('column'), 'decoder': ::KintsugiSDK::Utils.enum_from_string(Models::Tenanted::VatReturnBoxColumn, true) } }
+        # Text this box holds instead of an amount, such as the year or month of a correction line on an IOSS return. The amount is then 0.00. Null for every other box.
+        field :value_text, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('valueText') } }
 
-        sig { params(box_code: ::String, box_label: ::String, amount: ::String, category: ::String, source_transaction_count: ::Integer, tooltip: T.nilable(::String), calculated: T.nilable(T::Boolean), line_number: T.nilable(::String), column: T.nilable(Models::Tenanted::VatReturnBoxColumn)).void }
-        def initialize(box_code:, box_label:, amount:, category:, source_transaction_count:, tooltip: nil, calculated: true, line_number: nil, column: nil)
+        sig { params(box_code: ::String, box_label: ::String, amount: ::String, category: ::String, source_transaction_count: ::Integer, tooltip: T.nilable(::String), calculated: T.nilable(T::Boolean), line_number: T.nilable(::String), column: T.nilable(Models::Tenanted::VatReturnBoxColumn), value_text: T.nilable(::String)).void }
+        def initialize(box_code:, box_label:, amount:, category:, source_transaction_count:, tooltip: nil, calculated: true, line_number: nil, column: nil, value_text: nil)
           @box_code = box_code
           @box_label = box_label
           @amount = amount
@@ -42,6 +44,7 @@ module KintsugiSDK
           @calculated = calculated
           @line_number = line_number
           @column = column
+          @value_text = value_text
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -56,6 +59,7 @@ module KintsugiSDK
           return false unless @calculated == other.calculated
           return false unless @line_number == other.line_number
           return false unless @column == other.column
+          return false unless @value_text == other.value_text
           true
         end
       end
