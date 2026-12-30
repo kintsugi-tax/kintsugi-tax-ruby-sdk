@@ -18,10 +18,9 @@ module KintsugiSDK
         field :organization_id, ::String, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('organizationId'), required: true } }
         # Scope of the exemption certificate.
         #
-        # ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-        # specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-        # rules. ``PARTIAL`` is a customer exemption for a named certificate form
-        # that reduces tax rather than removing it.
+        # ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+        # sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+        # tax from a named form. California MPU types are Regular or Blanket.
         field :public_exemption_type_enum, Models::Tenanted::PublicExemptionTypeEnum, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('exemptionType'), required: true, 'decoder': ::KintsugiSDK::Utils.enum_from_string(Models::Tenanted::PublicExemptionTypeEnum, false) } }
         # Whether an exemption currently removes tax on matching sales.
         #
@@ -40,10 +39,12 @@ module KintsugiSDK
         field :customer_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('customerId') } }
         # Display name of the customer the exemption is held against, resolved when you list or fetch an exemption. `null` for an exemption recorded against a transaction alone (no customer). Sort a list by it with `sort=customerName`.
         field :customer_name, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('customerName') } }
-        # Transaction the exemption applies to. `null` when it applies to the customer's transactions generally rather than to one of them.
+        # Transaction the exemption applies to. `null` when it applies to the customer's transactions generally rather than to one of them. For `mpu_regular_one_time_purchase`, `null` means the customer's first committed California digital sale that no other one-time certificate names.
         field :transaction_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('transactionId') } }
         # Partial-exemption form code, such as CDTFA-230-M. Required when `exemptionType` is `partial`. Null for every other exemption type.
         field :certificate_type, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('certificateType') } }
+        # In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100). Null for Blanket and non-MPU.
+        field :jurisdiction_use_percent, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('jurisdictionUsePercent') } }
         # ISO 3166-1 alpha-2 country code the exemption is scoped to, such as `US`, `CA` or `GB`. `null` when it is not scoped to one country.
         field :country_code, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('countryCode') } }
         # State or province code the exemption is scoped to, within `countryCode`. `null` when it covers the whole country.
@@ -59,8 +60,8 @@ module KintsugiSDK
         # The owning customer's display fields. Absent unless the request passes `expand=customer`; when expanded it is always an object (never null), though `customerName` and `companyName` may each be null.
         field :customer, Crystalline::Nilable.new(Models::Tenanted::ExemptionCustomer), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('customer') } }
 
-        sig { params(id: ::String, organization_id: ::String, public_exemption_type_enum: Models::Tenanted::PublicExemptionTypeEnum, public_exemption_status_enum: Models::Tenanted::PublicExemptionStatusEnum, start_date: ::Date, reseller: T::Boolean, has_certificate: T::Boolean, certificates: T.nilable(T::Array[Models::Tenanted::ExemptionCertificate]), customer_id: T.nilable(::String), customer_name: T.nilable(::String), transaction_id: T.nilable(::String), certificate_type: T.nilable(::String), country_code: T.nilable(::String), jurisdiction: T.nilable(::String), end_date: T.nilable(::Date), fein: T.nilable(::String), sales_tax_id: T.nilable(::String), source: T.nilable(Models::Tenanted::PublicExemptionSourceEnum), customer: T.nilable(Models::Tenanted::ExemptionCustomer)).void }
-        def initialize(id:, organization_id:, public_exemption_type_enum:, public_exemption_status_enum:, start_date:, reseller:, has_certificate:, certificates: nil, customer_id: nil, customer_name: nil, transaction_id: nil, certificate_type: nil, country_code: nil, jurisdiction: nil, end_date: nil, fein: '', sales_tax_id: '', source: nil, customer: nil)
+        sig { params(id: ::String, organization_id: ::String, public_exemption_type_enum: Models::Tenanted::PublicExemptionTypeEnum, public_exemption_status_enum: Models::Tenanted::PublicExemptionStatusEnum, start_date: ::Date, reseller: T::Boolean, has_certificate: T::Boolean, certificates: T.nilable(T::Array[Models::Tenanted::ExemptionCertificate]), customer_id: T.nilable(::String), customer_name: T.nilable(::String), transaction_id: T.nilable(::String), certificate_type: T.nilable(::String), jurisdiction_use_percent: T.nilable(::String), country_code: T.nilable(::String), jurisdiction: T.nilable(::String), end_date: T.nilable(::Date), fein: T.nilable(::String), sales_tax_id: T.nilable(::String), source: T.nilable(Models::Tenanted::PublicExemptionSourceEnum), customer: T.nilable(Models::Tenanted::ExemptionCustomer)).void }
+        def initialize(id:, organization_id:, public_exemption_type_enum:, public_exemption_status_enum:, start_date:, reseller:, has_certificate:, certificates: nil, customer_id: nil, customer_name: nil, transaction_id: nil, certificate_type: nil, jurisdiction_use_percent: nil, country_code: nil, jurisdiction: nil, end_date: nil, fein: '', sales_tax_id: '', source: nil, customer: nil)
           @id = id
           @organization_id = organization_id
           @public_exemption_type_enum = public_exemption_type_enum
@@ -73,6 +74,7 @@ module KintsugiSDK
           @customer_name = customer_name
           @transaction_id = transaction_id
           @certificate_type = certificate_type
+          @jurisdiction_use_percent = jurisdiction_use_percent
           @country_code = country_code
           @jurisdiction = jurisdiction
           @end_date = end_date
@@ -97,6 +99,7 @@ module KintsugiSDK
           return false unless @customer_name == other.customer_name
           return false unless @transaction_id == other.transaction_id
           return false unless @certificate_type == other.certificate_type
+          return false unless @jurisdiction_use_percent == other.jurisdiction_use_percent
           return false unless @country_code == other.country_code
           return false unless @jurisdiction == other.jurisdiction
           return false unless @end_date == other.end_date
