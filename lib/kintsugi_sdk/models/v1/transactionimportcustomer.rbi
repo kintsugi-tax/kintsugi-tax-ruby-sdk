@@ -46,4 +46,6 @@ class KintsugiSDK::Models::V1::TransactionImportCustomer
   def registration_number=(str_); end
   def external_friendly_id(); end
   def external_friendly_id=(str_); end
+  def customer_group_id(); end
+  def customer_group_id=(str_); end
 end

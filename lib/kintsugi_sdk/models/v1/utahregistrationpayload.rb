@@ -91,7 +91,7 @@ module KintsugiSDK
         field :request_id, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('request_id') } }
         # Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response.
         field :locality, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('locality') } }
-        # 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately.
+        # 6-character Sales Tax PIN from the Utah sales tax license or mailed separately (letters or digits).
         field :pin_plain_text, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('pin_plain_text') } }
         # Specifies this is a regular jurisdiction registration import.
         field :registration_import_type, Crystalline::Nilable.new(::String), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('registration_import_type') } }
