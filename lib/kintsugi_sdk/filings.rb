@@ -863,7 +863,7 @@ module KintsugiSDK
     sig { params(request: Models::Ops::ApproveFilingV1FilingsFilingIdApprovePutRequest, timeout_ms: T.nilable(::Integer), http_headers: T.nilable(T::Hash[T.any(::String, ::Symbol), ::String])).returns(Models::V1::FilingRead) }
     def approve_filing_v1_filings_filing_id_approve_put(request:, timeout_ms: nil, http_headers: nil)
       # approve_filing_v1_filings_filing_id_approve_put - Approve filing
-      # Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the request.
+      # Approve a specific filing by its ID. Returns 409 while the filing is being recalculated or updated; retry the request.
       #
       # If set, this operation will use `api_key_header` from the global security.
       url, params = @sdk_configuration.get_server_details

@@ -12,7 +12,7 @@ module KintsugiSDK
         extend T::Sig
         include Crystalline::MetadataFields
 
-        # Comma-separated list of who files the return: `KINTSUGI` or `PARTNER`. Matches any listed value. This is the filing's `executedBy`. For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios files.
+        # Comma-separated list of who files the return: `KINTSUGI` or `PARTNER`. Matches any listed value. This is the filing's `executedBy`. For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios files. A portfolio caller whose portfolios all fail the plan check gets 403 when only `PARTNER` is sent.
         field :managed_by, Crystalline::Nilable.new(::String), { 'query_param': { 'field_name': 'managedBy', 'style': 'form', 'explode': true } }
 
         field :api_version, Crystalline::Nilable.new(::Date), { 'header': { 'field_name': 'Api-Version', 'style': 'simple', 'explode': false } }
