@@ -18,4 +18,6 @@ class KintsugiSDK::Models::Tenanted::JurisdictionFields
   def jurisdiction_fields_json_schema=(str_); end
   def metadata(); end
   def metadata=(str_); end
+  def import_preparation(); end
+  def import_preparation=(str_); end
 end

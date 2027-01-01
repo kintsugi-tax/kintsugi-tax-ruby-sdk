@@ -50,6 +50,7 @@ module KintsugiSDK
       autoload :CreateRegistrationRegistrationsPostBody, 'kintsugi_sdk/models/ops/create_registration_registrations_post_body.rb'
       autoload :CreateRegistrationRegistrationsPostSecurity, 'kintsugi_sdk/models/ops/create_registration_registrations_post_security.rb'
       autoload :CreateRegistrationRegistrationsPostRequest, 'kintsugi_sdk/models/ops/create_registration_registrations_post_request.rb'
+      autoload :CreateRegistrationRegistrationsPostResponse, 'kintsugi_sdk/models/ops/create_registration_registrations_post_response.rb'
       autoload :CreateRegistrationV1RegistrationsPostCreateRegistration, 'kintsugi_sdk/models/ops/create_registration_v1_registrations_post_create_registration.rb'
       autoload :CreateRegistrationV1RegistrationsPostRequest, 'kintsugi_sdk/models/ops/create_registration_v1_registrations_post_request.rb'
       autoload :CreateTaxEstimateTaxEstimationsPostSecurity, 'kintsugi_sdk/models/ops/create_tax_estimate_tax_estimations_post_security.rb'
