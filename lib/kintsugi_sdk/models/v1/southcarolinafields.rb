@@ -16,7 +16,7 @@ module KintsugiSDK
         field :business_name, ::String, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('business_name'), required: true } }
         # South Carolina state-issued tax identification number (SC State Tax ID).
         field :sc_state_tax_id, ::String, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('sc_state_tax_id'), required: true } }
-        # South Carolina SID (Single Identification Number): 8 digits assigned by the state for filing returns.
+        # South Carolina SID (Single Identification Number): 7 or 8 digits assigned by the state for filing returns.
         field :sc_sid, ::String, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('sc_sid'), required: true } }
         # Unique number printed on all correspondence from the SC Department of Revenue. Begins with an L (format: L followed by 10 digits, e.g. L9999999999).
         field :letter_id, ::String, { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('letter_id'), required: true } }
