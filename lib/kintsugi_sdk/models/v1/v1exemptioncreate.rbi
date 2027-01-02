@@ -2,12 +2,12 @@
 # frozen_string_literal: true
 
 
-class KintsugiSDK::Models::V1::ExemptionCreate
+class KintsugiSDK::Models::V1::V1ExemptionCreate
   extend ::Crystalline::MetadataFields::ClassMethods
 end
 
 
-class KintsugiSDK::Models::V1::ExemptionCreate
+class KintsugiSDK::Models::V1::V1ExemptionCreate
   def exemption_type(); end
   def exemption_type=(str_); end
   def start_date(); end

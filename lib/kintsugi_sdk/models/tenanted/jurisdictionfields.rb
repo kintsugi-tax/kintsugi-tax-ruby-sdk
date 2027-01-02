@@ -22,14 +22,17 @@ module KintsugiSDK
         field :jurisdiction_fields_json_schema, Crystalline::Hash.new(::Symbol, ::Object), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('jurisdictionFieldsJsonSchema'), required: true } }
         # UI metadata for rendering the form. `null` when `defaultForm` is `true`.
         field :metadata, Crystalline::Nilable.new(Models::Tenanted::JurisdictionFormMetadata), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('metadata') } }
+        # What to have ready before importing a registration here. `null` when nothing is recorded, which does not depend on `defaultForm`.
+        field :import_preparation, Crystalline::Nilable.new(Models::Tenanted::ImportPreparationGuide), { 'format_json': { 'letter_case': ::KintsugiSDK::Utils.field_name('importPreparation') } }
 
-        sig { params(country_code: ::String, state_code: ::String, default_form: T::Boolean, jurisdiction_fields_json_schema: T::Hash[::Symbol, ::Object], metadata: T.nilable(Models::Tenanted::JurisdictionFormMetadata)).void }
-        def initialize(country_code:, state_code:, default_form:, jurisdiction_fields_json_schema:, metadata: nil)
+        sig { params(country_code: ::String, state_code: ::String, default_form: T::Boolean, jurisdiction_fields_json_schema: T::Hash[::Symbol, ::Object], metadata: T.nilable(Models::Tenanted::JurisdictionFormMetadata), import_preparation: T.nilable(Models::Tenanted::ImportPreparationGuide)).void }
+        def initialize(country_code:, state_code:, default_form:, jurisdiction_fields_json_schema:, metadata: nil, import_preparation: nil)
           @country_code = country_code
           @state_code = state_code
           @default_form = default_form
           @jurisdiction_fields_json_schema = jurisdiction_fields_json_schema
           @metadata = metadata
+          @import_preparation = import_preparation
         end
 
         sig { params(other: T.untyped).returns(T::Boolean) }
@@ -40,6 +43,7 @@ module KintsugiSDK
           return false unless @default_form == other.default_form
           return false unless @jurisdiction_fields_json_schema == other.jurisdiction_fields_json_schema
           return false unless @metadata == other.metadata
+          return false unless @import_preparation == other.import_preparation
           true
         end
       end
