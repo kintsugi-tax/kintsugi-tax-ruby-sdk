@@ -340,6 +340,7 @@ req = Models::Ops::UpdateTransactionTransactionsTransactionIdPutRequest.new(
     source: Models::Tenanted::TransactionUpdateSource::API,
     requires_exemption: Models::Tenanted::ExemptionSpec.new(
       public_exemption_type_enum: Models::Tenanted::PublicExemptionTypeEnum::REVERSE_CHARGE,
+      jurisdiction_use_percent: '25.00',
       start_date: Date.parse('2026-01-01'),
       end_date: Date.parse('2026-12-31'),
       country_code: 'US',

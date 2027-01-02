@@ -44,7 +44,7 @@ module KintsugiSDK
         field :date_filed_gte, Crystalline::Nilable.new(::Date), { 'query_param': { 'field_name': 'dateFiledGte', 'style': 'form', 'explode': true } }
         # Only filings filed on/before.
         field :date_filed_lte, Crystalline::Nilable.new(::Date), { 'query_param': { 'field_name': 'dateFiledLte', 'style': 'form', 'explode': true } }
-        # Comma-separated list of who files the return: `KINTSUGI` or `PARTNER`. Matches any listed value. This is the filing's `executedBy`. For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios files.
+        # Comma-separated list of who files the return: `KINTSUGI` or `PARTNER`. Matches any listed value. This is the filing's `executedBy`. For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios files. A portfolio caller whose portfolios all fail the plan check gets 403 when only `PARTNER` is sent.
         field :managed_by, Crystalline::Nilable.new(::String), { 'query_param': { 'field_name': 'managedBy', 'style': 'form', 'explode': true } }
         # Case-insensitive match on organization name, state name or state code. The term is trimmed, a blank term is ignored, and `%` and `_` match literally.
         field :search, Crystalline::Nilable.new(::String), { 'query_param': { 'field_name': 'search', 'style': 'form', 'explode': true } }

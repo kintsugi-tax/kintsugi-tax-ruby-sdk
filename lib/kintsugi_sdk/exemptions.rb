@@ -201,7 +201,7 @@ module KintsugiSDK
       url = "#{base_url}/v1/exemptions"
       headers = Utils.get_headers(request)
       headers = T.cast(headers, T::Hash[::String, ::String])
-      req_content_type, data, form = Utils.serialize_request_body(request, false, false, :exemption_create, :json)
+      req_content_type, data, form = Utils.serialize_request_body(request, false, false, :v1_exemption_create, :json)
       headers['content-type'] = req_content_type
       raise ::StandardError, 'request body is required' if data.nil? && form.nil?
 
